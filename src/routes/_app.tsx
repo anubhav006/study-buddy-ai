@@ -27,8 +27,8 @@ function AppLayout() {
   const nav = [
     { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { to: "/documents", label: "Documents", icon: FileText },
-    { to: "/chat", label: "Chat", icon: MessagesSquare, soon: true },
-    { to: "/flashcards", label: "Flashcards", icon: BookOpen, soon: true },
+    { to: "/flashcards", label: "Flashcards", icon: BookOpen },
+    { to: "/quizzes", label: "Quizzes", icon: GraduationCap },
   ];
 
   return (
@@ -36,7 +36,7 @@ function AppLayout() {
       <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-border bg-sidebar text-sidebar-foreground md:flex">
         <Link to="/dashboard" className="flex items-center gap-2 px-6 py-6">
           <span className="grid h-9 w-9 place-items-center rounded-md bg-primary text-primary-foreground">
-            <GraduationCap className="h-5 w-5" />
+            <MessagesSquare className="h-5 w-5" />
           </span>
           <span className="font-display text-2xl">StudyAI</span>
         </Link>
@@ -44,23 +44,18 @@ function AppLayout() {
           {nav.map((n) => {
             const active = location.pathname.startsWith(n.to);
             const Icon = n.icon;
-            const inner = (
-              <span
+            return (
+              <Link
+                key={n.to}
+                to={n.to}
                 className={cn(
                   "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
                   active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
-                  n.soon && "opacity-50",
                 )}
               >
                 <Icon className="h-4 w-4" />
                 {n.label}
-                {n.soon && <span className="ml-auto rounded bg-muted px-1.5 py-0.5 text-[10px] uppercase">soon</span>}
-              </span>
-            );
-            return n.soon ? (
-              <div key={n.to} title="Coming soon">{inner}</div>
-            ) : (
-              <Link key={n.to} to={n.to}>{inner}</Link>
+              </Link>
             );
           })}
         </nav>
