@@ -10,7 +10,16 @@ function model() {
   return createLovableAiGatewayProvider(key)(DEFAULT_MODEL);
 }
 
-async function loadDocText(supabase: Awaited<ReturnType<typeof getSb>>, documentId: string) {
+type SupabaseLike = {
+  from: (table: string) => {
+    select: (columns: string) => {
+      eq: (col: string, val: string) => { maybeSingle: () => Promise<{ data: { id: string; title: string; extracted_text: string | null; user_id: string } | null; error: unknown }> };
+    };
+    insert: (row: unknown) => { select: () => { single: () => Promise<{ data: { id: string }; error: unknown }> } };
+  };
+};
+
+async function loadDocText(supabase: SupabaseLike, documentId: string) {
   const { data, error } = await supabase
     .from("documents")
     .select("id, title, extracted_text, user_id")
@@ -18,11 +27,6 @@ async function loadDocText(supabase: Awaited<ReturnType<typeof getSb>>, document
     .maybeSingle();
   if (error || !data) throw new Error("Document not found");
   return { ...data, excerpt: (data.extracted_text ?? "").slice(0, 60_000) };
-}
-
-type SbCtx = { supabase: unknown };
-async function getSb(ctx: SbCtx) {
-  return ctx.supabase as Awaited<ReturnType<typeof import("@supabase/supabase-js").createClient>>;
 }
 
 export const generateSummary = createServerFn({ method: "POST" })
