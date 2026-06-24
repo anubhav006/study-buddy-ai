@@ -71,7 +71,7 @@ function Dashboard() {
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             {docs.data.map((d) => (
-              <Link key={d.id} to="/documents" className="group">
+              <Link key={d.id} to="/documents/$docId" params={{ docId: d.id }} className="group">
                 <Card className="p-5 transition-colors group-hover:border-accent">
                   <div className="flex items-start gap-3">
                     <FileText className="mt-0.5 h-5 w-5 text-accent" />

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
@@ -142,14 +142,14 @@ function DocumentsPage() {
             {docs.data.map((d) => (
               <Card key={d.id} className="flex items-center gap-4 p-4">
                 <FileText className="h-5 w-5 text-accent" />
-                <div className="min-w-0 flex-1">
+                <Link to="/documents/$docId" params={{ docId: d.id }} className="min-w-0 flex-1 hover:text-accent">
                   <div className="truncate font-medium">{d.title}</div>
                   <div className="text-xs text-muted-foreground">
                     {d.file_type.toUpperCase()} · {((d.file_size ?? 0) / 1024).toFixed(0)} KB ·{" "}
                     {(d.char_count ?? 0).toLocaleString()} chars · uploaded{" "}
                     {formatDistanceToNow(new Date(d.created_at), { addSuffix: true })}
                   </div>
-                </div>
+                </Link>
                 <Button variant="ghost" size="icon" onClick={() => deleteDoc(d.id, d.file_path)}>
                   <Trash2 className="h-4 w-4" />
                 </Button>
