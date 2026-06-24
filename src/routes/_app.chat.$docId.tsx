@@ -76,10 +76,9 @@ function ChatWindow({ docId, title, initial }: { docId: string; title: string; i
         api: "/api/chat",
         prepareSendMessagesRequest: async ({ messages }) => {
           const { data } = await supabase.auth.getSession();
-          return {
-            body: { messages, documentId: docId },
-            headers: data.session ? { Authorization: `Bearer ${data.session.access_token}` } : {},
-          };
+          const headers: Record<string, string> = {};
+          if (data.session) headers.Authorization = `Bearer ${data.session.access_token}`;
+          return { body: { messages, documentId: docId }, headers };
         },
       }),
     [docId],
