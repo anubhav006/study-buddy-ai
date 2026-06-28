@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { generateText, Output } from "ai";
+import { generateText, generateObject } from "ai";
 import { z } from "zod";
 import { createLovableAiGatewayProvider, DEFAULT_MODEL } from "@/lib/ai-gateway.server";
 
@@ -63,9 +63,9 @@ export const generateFlashcards = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const supabase = context.supabase;
     const doc = await loadDocText(supabase as never, data.documentId);
-    const { experimental_output } = await generateText({
+    const { object } = await generateObject({
       model: model(),
-      experimental_output: Output.object({ schema: FlashcardsSchema }),
+      schema: FlashcardsSchema,
       prompt: `Create ${data.count} high-quality study flashcards from the document titled "${doc.title}". Each card has a short question or term on the front and a clear answer on the back. Avoid duplicates.\n\n${doc.excerpt}`,
     });
     const { data: deck, error: dErr } = await supabase
@@ -74,7 +74,7 @@ export const generateFlashcards = createServerFn({ method: "POST" })
       .select()
       .single();
     if (dErr) throw dErr;
-    const rows = experimental_output.cards.map((c) => ({
+    const rows = object.cards.map((c) => ({
       user_id: context.userId,
       deck_id: deck.id,
       front: c.front,
@@ -100,9 +100,9 @@ export const generateQuiz = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const supabase = context.supabase;
     const doc = await loadDocText(supabase as never, data.documentId);
-    const { experimental_output } = await generateText({
+    const { object } = await generateObject({
       model: model(),
-      experimental_output: Output.object({ schema: QuizSchema }),
+      schema: QuizSchema,
       prompt: `Create a ${data.count}-question multiple-choice quiz from the document titled "${doc.title}". Each question has exactly 4 options and one correct answer. Include a brief explanation for the correct answer. Cover the most important concepts.\n\n${doc.excerpt}`,
     });
     const { data: quiz, error } = await supabase
@@ -111,7 +111,7 @@ export const generateQuiz = createServerFn({ method: "POST" })
         user_id: context.userId,
         document_id: doc.id,
         title: `${doc.title} — Quiz`,
-        questions: experimental_output.questions,
+        questions: object.questions,
       })
       .select()
       .single();
