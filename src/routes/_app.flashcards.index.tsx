@@ -4,7 +4,7 @@ import { BookOpen } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/_app/flashcards")({
+export const Route = createFileRoute("/_app/flashcards/")({
   head: () => ({ meta: [{ title: "Flashcards — StudyAI" }] }),
   component: FlashcardsIndex,
 });

@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -57,13 +56,23 @@ function AuthPage() {
     navigate({ to: "/dashboard" });
   }
 
-  async function handleGoogle() {
-    const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
+  async function handleForgotPassword() {
+    if (!email) return toast.error("Enter your email above first, then click reset.");
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/reset-password",
     });
-    if (result.error) toast.error("Google sign-in failed");
-    if (result.redirected) return;
-    navigate({ to: "/dashboard" });
+    if (error) return toast.error(error.message);
+    toast.success("Check your inbox for a password reset link.");
+  }
+
+  async function handleGoogle() {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin + "/dashboard",
+      },
+    });
+    if (error) toast.error(error.message || "Google sign-in failed");
   }
 
   return (
@@ -108,6 +117,15 @@ function AuthPage() {
               <form className="space-y-3" onSubmit={handleSignIn}>
                 <Field label="Email" type="email" value={email} onChange={setEmail} />
                 <Field label="Password" type="password" value={password} onChange={setPassword} />
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={handleForgotPassword}
+                    className="text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
                 <Button className="w-full" disabled={loading}>{loading ? "Signing in..." : "Sign in"}</Button>
               </form>
             </TabsContent>

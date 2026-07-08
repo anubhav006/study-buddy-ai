@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDistanceToNow } from "date-fns";
 
-export const Route = createFileRoute("/_app/quizzes")({
+export const Route = createFileRoute("/_app/quizzes/")({
   head: () => ({ meta: [{ title: "Quizzes — StudyAI" }] }),
   component: QuizzesIndex,
 });

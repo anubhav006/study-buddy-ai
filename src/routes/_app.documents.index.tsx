@@ -11,7 +11,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { extractText } from "@/lib/extract-text";
 import { formatDistanceToNow } from "date-fns";
 
-export const Route = createFileRoute("/_app/documents")({
+export const Route = createFileRoute("/_app/documents/")({
   head: () => ({ meta: [{ title: "Documents — StudyAI" }] }),
   component: DocumentsPage,
 });
@@ -50,6 +50,12 @@ function DocumentsPage() {
           if (!["pdf", "docx", "txt"].includes(ext)) {
             throw new Error("Only PDF, DOCX, or TXT are supported.");
           }
+          // --- TEMP DIAGNOSTICS ---
+          const { data: sess } = await supabase.auth.getSession();
+          console.log("[upload] session user id:", sess.session?.user?.id);
+          console.log("[upload] context user id:", user.id);
+          console.log("[upload] has access token:", !!sess.session?.access_token);
+          // --- END DIAGNOSTICS ---
           // 1. extract text in the browser
           const { text, charCount } = await extractText(file);
           // 2. upload original to storage
@@ -57,7 +63,10 @@ function DocumentsPage() {
           const { error: upErr } = await supabase.storage
             .from("documents")
             .upload(path, file, { contentType: file.type || undefined });
-          if (upErr) throw upErr;
+          if (upErr) {
+            console.error("[upload] storage error:", upErr);
+            throw upErr;
+          }
           // 3. insert metadata
           const { error: insErr } = await supabase.from("documents").insert({
             user_id: user.id,
@@ -69,7 +78,10 @@ function DocumentsPage() {
             extracted_text: text,
             char_count: charCount,
           });
-          if (insErr) throw insErr;
+          if (insErr) {
+            console.error("[upload] documents insert error:", insErr);
+            throw insErr;
+          }
           toast.success(`Uploaded ${file.name}`);
         } catch (e) {
           console.error(e);
