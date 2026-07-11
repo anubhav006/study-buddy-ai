@@ -134,30 +134,42 @@ export type Database = {
           back: string
           created_at: string
           deck_id: string
+          due_date: string
           ease: number
+          ease_factor: number
           front: string
           id: string
+          interval: number
           last_reviewed_at: string | null
+          repetitions: number
           user_id: string
         }
         Insert: {
           back: string
           created_at?: string
           deck_id: string
+          due_date?: string
           ease?: number
+          ease_factor?: number
           front: string
           id?: string
+          interval?: number
           last_reviewed_at?: string | null
+          repetitions?: number
           user_id: string
         }
         Update: {
           back?: string
           created_at?: string
           deck_id?: string
+          due_date?: string
           ease?: number
+          ease_factor?: number
           front?: string
           id?: string
+          interval?: number
           last_reviewed_at?: string | null
+          repetitions?: number
           user_id?: string
         }
         Relationships: [
@@ -316,7 +328,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      record_study_activity: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never

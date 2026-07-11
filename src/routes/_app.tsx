@@ -1,8 +1,23 @@
-import { createFileRoute, Link, Outlet, redirect, useLocation, useNavigate } from "@tanstack/react-router";
-import { BookOpen, FileText, GraduationCap, LayoutDashboard, LogOut, MessagesSquare } from "lucide-react";
+import {
+  createFileRoute,
+  Link,
+  Outlet,
+  redirect,
+  useLocation,
+  useNavigate,
+} from "@tanstack/react-router";
+import {
+  BookOpen,
+  FileText,
+  GraduationCap,
+  LayoutDashboard,
+  LogOut,
+  MessagesSquare,
+} from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
+import { TopNav } from "@/components/top-nav";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_app")({
@@ -50,7 +65,9 @@ function AppLayout() {
                 to={n.to}
                 className={cn(
                   "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                  active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
+                  active
+                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                    : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
                 )}
               >
                 <Icon className="h-4 w-4" />
@@ -68,10 +85,7 @@ function AppLayout() {
       </aside>
 
       <div className="md:pl-64">
-        <header className="flex items-center justify-between border-b border-border bg-background/80 px-6 py-4 backdrop-blur md:hidden">
-          <Link to="/dashboard" className="font-display text-xl">StudyAI</Link>
-          <Button variant="ghost" size="sm" onClick={signOut}><LogOut className="h-4 w-4" /></Button>
-        </header>
+        <TopNav />
         <main className="mx-auto max-w-6xl px-6 py-8">
           <Outlet />
         </main>
