@@ -148,10 +148,14 @@ export function TopNav() {
                 </span>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onSelect={() => toast.info("Profile — coming soon")}>
+              <DropdownMenuItem
+                onSelect={() => navigate({ to: "/settings", search: { section: "profile" } })}
+              >
                 <User className="mr-2 h-4 w-4" /> Profile
               </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => toast.info("Settings — coming soon")}>
+              <DropdownMenuItem
+                onSelect={() => navigate({ to: "/settings", search: { section: "appearance" } })}
+              >
                 <Settings className="mr-2 h-4 w-4" /> Settings
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => toast.info("Help & Support — coming soon")}>

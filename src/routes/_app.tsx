@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   LogOut,
   MessagesSquare,
+  Settings,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -44,6 +45,7 @@ function AppLayout() {
     { to: "/documents", label: "Documents", icon: FileText },
     { to: "/flashcards", label: "Flashcards", icon: BookOpen },
     { to: "/quizzes", label: "Quizzes", icon: GraduationCap },
+    { to: "/settings", label: "Settings", icon: Settings },
   ];
 
   return (

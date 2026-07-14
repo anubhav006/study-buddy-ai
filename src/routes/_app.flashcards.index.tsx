@@ -1,87 +1,133 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { BookOpen } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useCallback, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { BarChart3, Layers, PanelLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { supabase } from "@/integrations/supabase/client";
+import { DeckSidebar } from "@/components/flashcards/deck-sidebar";
+import { FlashcardPlayer } from "@/components/flashcards/flashcard-player";
+import { StudyStats } from "@/components/flashcards/study-stats";
+import { FlashcardsEmptyState } from "@/components/flashcards/empty-state";
+import type { SessionSummary } from "@/components/flashcards/use-review-session";
+
+type FlashcardsSearch = { deck?: string };
 
 export const Route = createFileRoute("/_app/flashcards/")({
   head: () => ({ meta: [{ title: "Flashcards — StudyAI" }] }),
-  component: FlashcardsIndex,
+  validateSearch: (search: Record<string, unknown>): FlashcardsSearch => ({
+    deck: typeof search.deck === "string" ? search.deck : undefined,
+  }),
+  component: FlashcardsWorkspace,
 });
 
-function FlashcardsIndex() {
-  const today = new Date().toISOString().slice(0, 10);
+function FlashcardsWorkspace() {
+  const { deck } = Route.useSearch();
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+  const [session, setSession] = useState<SessionSummary | null>(null);
+  const [deckSheet, setDeckSheet] = useState(false);
 
-  const decks = useQuery({
-    queryKey: ["decks"],
+  const onSession = useCallback((s: SessionSummary | null) => setSession(s), []);
+
+  const selectDeck = useCallback(
+    (id: string) => {
+      setDeckSheet(false);
+      navigate({ to: "/flashcards", search: { deck: id } });
+    },
+    [navigate],
+  );
+
+  // Do any decks exist? Drives the full-page empty state.
+  const hasDecks = useQuery({
+    queryKey: ["has-decks"],
     queryFn: async () => {
-      const { data, error } = await supabase
+      const { count } = await supabase
         .from("flashcard_decks")
-        .select("id, title, created_at, flashcards(count)")
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return data;
+        .select("id", { count: "exact", head: true });
+      return (count ?? 0) > 0;
     },
   });
 
-  // Number of cards due today, grouped by deck.
-  const due = useQuery({
-    queryKey: ["due-by-deck", today],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("flashcards")
-        .select("deck_id")
-        .lte("due_date", today);
-      if (error) throw error;
-      const counts: Record<string, number> = {};
-      for (const row of data) counts[row.deck_id] = (counts[row.deck_id] ?? 0) + 1;
-      return counts;
-    },
-  });
+  if (hasDecks.isSuccess && !hasDecks.data) {
+    return (
+      <FlashcardsEmptyState
+        onCreated={(id) => {
+          qc.invalidateQueries({ queryKey: ["has-decks"] });
+          selectDeck(id);
+        }}
+      />
+    );
+  }
+
+  const sidebar = <DeckSidebar selectedDeckId={deck ?? null} onSelect={selectDeck} />;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-4xl">Flashcards</h1>
-        <p className="mt-2 text-muted-foreground">Decks generated from your documents.</p>
+    <div className="-mt-2">
+      {/* Mobile / tablet controls */}
+      <div className="mb-4 flex items-center justify-between gap-2 lg:hidden">
+        <Sheet open={deckSheet} onOpenChange={setDeckSheet}>
+          <SheetTrigger asChild>
+            <Button variant="outline" size="sm">
+              <PanelLeft className="mr-2 h-4 w-4" /> Decks
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="w-[300px] p-4">
+            <SheetTitle className="mb-3 font-display text-lg">Decks</SheetTitle>
+            {sidebar}
+          </SheetContent>
+        </Sheet>
+
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="outline" size="sm">
+              <BarChart3 className="mr-2 h-4 w-4" /> Stats
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-[320px] p-4">
+            <SheetTitle className="mb-3 font-display text-lg">Study Statistics</SheetTitle>
+            <StudyStats session={session} />
+          </SheetContent>
+        </Sheet>
       </div>
 
-      {decks.isLoading ? (
-        <Card className="p-8 text-center text-sm text-muted-foreground">Loading…</Card>
-      ) : !decks.data?.length ? (
-        <Card className="p-10 text-center">
-          <BookOpen className="mx-auto h-10 w-10 text-muted-foreground" />
-          <h3 className="mt-4 font-display text-xl">No decks yet</h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Open a document and tap Flashcards to generate one.
-          </p>
-        </Card>
-      ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {decks.data.map((d) => {
-            const count =
-              Array.isArray(d.flashcards) && d.flashcards[0]?.count ? d.flashcards[0].count : 0;
-            const dueCount = due.data?.[d.id] ?? 0;
-            return (
-              <Link key={d.id} to="/flashcards/$deckId" params={{ deckId: d.id }} className="group">
-                <Card className="p-5 transition-colors group-hover:border-accent">
-                  <div className="flex items-start gap-3">
-                    <BookOpen className="mt-0.5 h-5 w-5 text-accent" />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <div className="truncate font-medium">{d.title}</div>
-                        {dueCount > 0 && <Badge className="shrink-0">{dueCount} due</Badge>}
-                      </div>
-                      <div className="mt-1 text-xs text-muted-foreground">{count} cards</div>
-                    </div>
-                  </div>
-                </Card>
-              </Link>
-            );
-          })}
-        </div>
-      )}
+      {/* Workspace grid */}
+      <div className="grid gap-6 lg:grid-cols-[minmax(240px,260px)_minmax(0,1fr)_minmax(280px,300px)]">
+        <aside className="hidden lg:block">
+          <div className="sticky top-6 h-[calc(100vh-8rem)]">{sidebar}</div>
+        </aside>
+
+        <section className="min-w-0">
+          {deck ? (
+            <FlashcardPlayer key={deck} deckId={deck} onSession={onSession} />
+          ) : (
+            <SelectDeckPrompt onOpenDecks={() => setDeckSheet(true)} />
+          )}
+        </section>
+
+        <aside className="hidden lg:block">
+          <div className="sticky top-6 h-[calc(100vh-8rem)]">
+            <StudyStats session={session} />
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+function SelectDeckPrompt({ onOpenDecks }: { onOpenDecks: () => void }) {
+  return (
+    <div className="flex min-h-[400px] flex-col items-center justify-center rounded-[20px] border border-dashed border-border p-12 text-center">
+      <span className="grid h-16 w-16 place-items-center rounded-2xl bg-accent/10">
+        <Layers className="h-8 w-8 text-accent" />
+      </span>
+      <h2 className="mt-4 font-display text-xl">Pick a deck to start studying</h2>
+      <p className="mt-1 max-w-xs text-sm text-muted-foreground">
+        Choose a deck from the list to begin a spaced-repetition session.
+      </p>
+      <Button variant="outline" className="mt-5 lg:hidden" onClick={onOpenDecks}>
+        Browse decks
+      </Button>
     </div>
   );
 }

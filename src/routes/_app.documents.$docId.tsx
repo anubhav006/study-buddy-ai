@@ -66,7 +66,7 @@ function DocumentDetail() {
       setBusy("flashcards");
       const res = await fcFn({ data: { documentId: docId, count: 12 } });
       toast.success(`Created ${res.count} flashcards`);
-      navigate({ to: "/flashcards/$deckId", params: { deckId: res.deckId } });
+      navigate({ to: "/flashcards", search: { deck: res.deckId } });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Failed");
     } finally {

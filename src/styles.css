@@ -155,8 +155,42 @@
   animation: flame-glow 1.8s ease-in-out infinite;
 }
 
+/* Confetti burst shown when a study session is completed. */
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0), 120vh, 0) rotate(720deg);
+  }
+}
+
+.animate-confetti {
+  animation: confetti-fall var(--dur, 2.6s) cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+}
+
+/* Gentle 3D flip helper (used as a fallback where utilities aren't available). */
+@keyframes card-pop {
+  0% {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-card-pop {
+  animation: card-pop 0.28s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-flame {
+  .animate-flame,
+  .animate-confetti,
+  .animate-card-pop {
     animation: none;
   }
 }

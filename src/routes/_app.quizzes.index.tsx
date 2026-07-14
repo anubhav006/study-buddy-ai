@@ -1,60 +1,84 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { GraduationCap } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { supabase } from "@/integrations/supabase/client";
-import { formatDistanceToNow } from "date-fns";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { BarChart3, History as HistoryIcon, LayoutDashboard, Trophy } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { QuizDashboard } from "@/components/quiz/quiz-dashboard";
+import { QuizAnalytics } from "@/components/quiz/quiz-analytics";
+import { QuizRecommendations } from "@/components/quiz/quiz-recommendations";
+import { QuizHistory } from "@/components/quiz/quiz-history";
+import { QuizAchievements } from "@/components/quiz/quiz-achievements";
+import { QuizGenerator } from "@/components/quiz/quiz-generator";
+
+type Tab = "dashboard" | "analytics" | "history" | "achievements";
+
+type QuizzesSearch = { tab?: Tab };
+
+const TABS: { id: Tab; label: string; icon: typeof LayoutDashboard }[] = [
+  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { id: "analytics", label: "Analytics", icon: BarChart3 },
+  { id: "history", label: "History", icon: HistoryIcon },
+  { id: "achievements", label: "Achievements", icon: Trophy },
+];
 
 export const Route = createFileRoute("/_app/quizzes/")({
   head: () => ({ meta: [{ title: "Quizzes — StudyAI" }] }),
-  component: QuizzesIndex,
+  validateSearch: (search: Record<string, unknown>): QuizzesSearch => ({
+    tab: (["dashboard", "analytics", "history", "achievements"] as const).includes(
+      search.tab as Tab,
+    )
+      ? (search.tab as Tab)
+      : undefined,
+  }),
+  component: QuizWorkspace,
 });
 
-function QuizzesIndex() {
-  const quizzes = useQuery({
-    queryKey: ["quizzes"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("quizzes")
-        .select("id, title, created_at, questions")
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return data;
-    },
-  });
+function QuizWorkspace() {
+  const { tab } = Route.useSearch();
+  const navigate = useNavigate();
+  const [genOpen, setGenOpen] = useState(false);
+  const active: Tab = tab ?? "dashboard";
+
+  const setTab = (t: Tab) =>
+    navigate({ to: "/quizzes", search: t === "dashboard" ? {} : { tab: t } });
+
+  const openQuiz = (quizId: string) => navigate({ to: "/quizzes/$quizId", params: { quizId } });
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-4xl">Quizzes</h1>
-        <p className="mt-2 text-muted-foreground">Test what you've learned.</p>
+      {/* Tab bar */}
+      <div className="flex gap-1 overflow-x-auto rounded-xl border border-border bg-card p-1">
+        {TABS.map((t) => {
+          const Icon = t.icon;
+          const on = active === t.id;
+          return (
+            <button
+              key={t.id}
+              onClick={() => setTab(t.id)}
+              className={cn(
+                "flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                on
+                  ? "bg-accent text-accent-foreground shadow-sm"
+                  : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+              )}
+            >
+              <Icon className="h-4 w-4" />
+              {t.label}
+            </button>
+          );
+        })}
       </div>
 
-      {quizzes.isLoading ? (
-        <Card className="p-8 text-center text-sm text-muted-foreground">Loading…</Card>
-      ) : !quizzes.data?.length ? (
-        <Card className="p-10 text-center">
-          <GraduationCap className="mx-auto h-10 w-10 text-muted-foreground" />
-          <h3 className="mt-4 font-display text-xl">No quizzes yet</h3>
-          <p className="mt-1 text-sm text-muted-foreground">Open a document and tap Quiz to generate one.</p>
-        </Card>
-      ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {quizzes.data.map((q) => {
-            const count = Array.isArray(q.questions) ? q.questions.length : 0;
-            return (
-              <Link key={q.id} to="/quizzes/$quizId" params={{ quizId: q.id }} className="group">
-                <Card className="p-5 transition-colors group-hover:border-accent">
-                  <div className="font-medium">{q.title}</div>
-                  <div className="mt-1 text-xs text-muted-foreground">
-                    {count} questions · {formatDistanceToNow(new Date(q.created_at), { addSuffix: true })}
-                  </div>
-                </Card>
-              </Link>
-            );
-          })}
+      {active === "dashboard" && (
+        <div className="space-y-6">
+          <QuizDashboard onGenerate={() => setGenOpen(true)} />
+          <QuizRecommendations onGenerate={() => setGenOpen(true)} />
         </div>
       )}
+      {active === "analytics" && <QuizAnalytics />}
+      {active === "history" && <QuizHistory onGenerate={() => setGenOpen(true)} />}
+      {active === "achievements" && <QuizAchievements />}
+
+      <QuizGenerator open={genOpen} onOpenChange={setGenOpen} onGenerated={openQuiz} />
     </div>
   );
 }

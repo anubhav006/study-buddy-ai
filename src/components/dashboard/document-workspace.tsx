@@ -254,7 +254,7 @@ export function DocumentWorkspace() {
       } else if (action === "flashcards") {
         const res = await fcFn({ data: { documentId: doc.id, count: 12 } });
         toast.success(`Created ${res.count} flashcards`);
-        navigate({ to: "/flashcards/$deckId", params: { deckId: res.deckId } });
+        navigate({ to: "/flashcards", search: { deck: res.deckId } });
       } else {
         const res = await qzFn({ data: { documentId: doc.id, count: 8 } });
         toast.success("Quiz ready");

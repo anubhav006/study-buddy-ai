@@ -136,7 +136,7 @@ export function QuickActions() {
       } else if (key === "flashcards") {
         const res = await fcFn({ data: { documentId: docId, count: 12 } });
         toast.success(`Created ${res.count} flashcards`);
-        navigate({ to: "/flashcards/$deckId", params: { deckId: res.deckId } });
+        navigate({ to: "/flashcards", search: { deck: res.deckId } });
       } else if (key === "quiz") {
         const res = await qzFn({ data: { documentId: docId, count: 8 } });
         toast.success("Quiz ready");

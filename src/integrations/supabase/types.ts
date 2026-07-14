@@ -14,6 +14,96 @@ export type Database = {
   }
   public: {
     Tables: {
+      card_notes: {
+        Row: {
+          card_id: string
+          content: string
+          created_at: string
+          deck_id: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          card_id: string
+          content: string
+          created_at?: string
+          deck_id: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          card_id?: string
+          content?: string
+          created_at?: string
+          deck_id?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "card_notes_card_id_fkey"
+            columns: ["card_id"]
+            isOneToOne: false
+            referencedRelation: "flashcards"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "card_notes_deck_id_fkey"
+            columns: ["deck_id"]
+            isOneToOne: false
+            referencedRelation: "flashcard_decks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      card_reviews: {
+        Row: {
+          card_id: string
+          deck_id: string
+          grade: number
+          id: string
+          mode: string
+          response_ms: number | null
+          reviewed_at: string
+          user_id: string
+        }
+        Insert: {
+          card_id: string
+          deck_id: string
+          grade: number
+          id?: string
+          mode?: string
+          response_ms?: number | null
+          reviewed_at?: string
+          user_id: string
+        }
+        Update: {
+          card_id?: string
+          deck_id?: string
+          grade?: number
+          id?: string
+          mode?: string
+          response_ms?: number | null
+          reviewed_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "card_reviews_card_id_fkey"
+            columns: ["card_id"]
+            isOneToOne: false
+            referencedRelation: "flashcards"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "card_reviews_deck_id_fkey"
+            columns: ["deck_id"]
+            isOneToOne: false
+            referencedRelation: "flashcard_decks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       chat_messages: {
         Row: {
           content: string
@@ -99,6 +189,9 @@ export type Database = {
           created_at: string
           document_id: string | null
           id: string
+          is_favorite: boolean
+          last_studied_at: string | null
+          subject: string | null
           title: string
           updated_at: string
           user_id: string
@@ -107,6 +200,9 @@ export type Database = {
           created_at?: string
           document_id?: string | null
           id?: string
+          is_favorite?: boolean
+          last_studied_at?: string | null
+          subject?: string | null
           title: string
           updated_at?: string
           user_id: string
@@ -115,6 +211,9 @@ export type Database = {
           created_at?: string
           document_id?: string | null
           id?: string
+          is_favorite?: boolean
+          last_studied_at?: string | null
+          subject?: string | null
           title?: string
           updated_at?: string
           user_id?: string
@@ -140,6 +239,7 @@ export type Database = {
           front: string
           id: string
           interval: number
+          is_bookmarked: boolean
           last_reviewed_at: string | null
           repetitions: number
           user_id: string
@@ -154,6 +254,7 @@ export type Database = {
           front: string
           id?: string
           interval?: number
+          is_bookmarked?: boolean
           last_reviewed_at?: string | null
           repetitions?: number
           user_id: string
@@ -168,6 +269,7 @@ export type Database = {
           front?: string
           id?: string
           interval?: number
+          is_bookmarked?: boolean
           last_reviewed_at?: string | null
           repetitions?: number
           user_id?: string
@@ -185,60 +287,93 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null
+          coins: number
           created_at: string
           display_name: string | null
           id: string
           last_active_date: string | null
           study_streak: number
           updated_at: string
+          xp: number
         }
         Insert: {
           avatar_url?: string | null
+          coins?: number
           created_at?: string
           display_name?: string | null
           id: string
           last_active_date?: string | null
           study_streak?: number
           updated_at?: string
+          xp?: number
         }
         Update: {
           avatar_url?: string | null
+          coins?: number
           created_at?: string
           display_name?: string | null
           id?: string
           last_active_date?: string | null
           study_streak?: number
           updated_at?: string
+          xp?: number
         }
         Relationships: []
       }
       quiz_attempts: {
         Row: {
+          accuracy: number
           answers: Json
+          correct: number
           created_at: string
+          details: Json
+          duration_seconds: number
           id: string
+          mode: string
           quiz_id: string
           score: number
+          skipped: number
+          subject: string | null
           total: number
           user_id: string
+          wrong: number
+          xp_earned: number
         }
         Insert: {
+          accuracy?: number
           answers: Json
+          correct?: number
           created_at?: string
+          details?: Json
+          duration_seconds?: number
           id?: string
+          mode?: string
           quiz_id: string
           score: number
+          skipped?: number
+          subject?: string | null
           total: number
           user_id: string
+          wrong?: number
+          xp_earned?: number
         }
         Update: {
+          accuracy?: number
           answers?: Json
+          correct?: number
           created_at?: string
+          details?: Json
+          duration_seconds?: number
           id?: string
+          mode?: string
           quiz_id?: string
           score?: number
+          skipped?: number
+          subject?: string | null
           total?: number
           user_id?: string
+          wrong?: number
+          xp_earned?: number
         }
         Relationships: [
           {
@@ -252,26 +387,44 @@ export type Database = {
       }
       quizzes: {
         Row: {
+          config: Json
           created_at: string
+          difficulty: string
           document_id: string | null
           id: string
+          is_favorite: boolean
           questions: Json
+          source_type: string
+          subject: string | null
+          time_limit_seconds: number | null
           title: string
           user_id: string
         }
         Insert: {
+          config?: Json
           created_at?: string
+          difficulty?: string
           document_id?: string | null
           id?: string
+          is_favorite?: boolean
           questions: Json
+          source_type?: string
+          subject?: string | null
+          time_limit_seconds?: number | null
           title: string
           user_id: string
         }
         Update: {
+          config?: Json
           created_at?: string
+          difficulty?: string
           document_id?: string | null
           id?: string
+          is_favorite?: boolean
           questions?: Json
+          source_type?: string
+          subject?: string | null
+          time_limit_seconds?: number | null
           title?: string
           user_id?: string
         }
@@ -328,9 +481,27 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_study_rewards: {
+        Args: { p_xp: number; p_coins: number }
+        Returns: { xp: number; coins: number }[]
+      }
       record_study_activity: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      quiz_leaderboard: {
+        Args: { p_limit?: number }
+        Returns: {
+          user_id: string
+          display_name: string
+          xp: number
+          level: number
+          is_me: boolean
+        }[]
+      }
+      quiz_my_rank: {
+        Args: Record<PropertyKey, never>
+        Returns: { rank: number; total: number; percentile: number }[]
       }
     }
     Enums: {
