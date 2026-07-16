@@ -284,6 +284,109 @@ export type Database = {
           },
         ]
       }
+      note_ai_history: {
+        Row: {
+          action: string
+          created_at: string
+          id: string
+          meta: Json
+          note_id: string
+          user_id: string
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          id?: string
+          meta?: Json
+          note_id: string
+          user_id: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          id?: string
+          meta?: Json
+          note_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "note_ai_history_note_id_fkey"
+            columns: ["note_id"]
+            isOneToOne: false
+            referencedRelation: "notes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notes: {
+        Row: {
+          content: Json | null
+          content_text: string
+          created_at: string
+          document_id: string | null
+          folder: string | null
+          id: string
+          is_archived: boolean
+          is_favorite: boolean
+          is_pinned: boolean
+          last_edited_at: string
+          share_token: string | null
+          subject: string | null
+          tags: string[]
+          title: string
+          updated_at: string
+          user_id: string
+          word_count: number
+        }
+        Insert: {
+          content?: Json | null
+          content_text?: string
+          created_at?: string
+          document_id?: string | null
+          folder?: string | null
+          id?: string
+          is_archived?: boolean
+          is_favorite?: boolean
+          is_pinned?: boolean
+          last_edited_at?: string
+          share_token?: string | null
+          subject?: string | null
+          tags?: string[]
+          title?: string
+          updated_at?: string
+          user_id: string
+          word_count?: number
+        }
+        Update: {
+          content?: Json | null
+          content_text?: string
+          created_at?: string
+          document_id?: string | null
+          folder?: string | null
+          id?: string
+          is_archived?: boolean
+          is_favorite?: boolean
+          is_pinned?: boolean
+          last_edited_at?: string
+          share_token?: string | null
+          subject?: string | null
+          tags?: string[]
+          title?: string
+          updated_at?: string
+          user_id?: string
+          word_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notes_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -484,6 +587,18 @@ export type Database = {
       add_study_rewards: {
         Args: { p_xp: number; p_coins: number }
         Returns: { xp: number; coins: number }[]
+      }
+      get_shared_note: {
+        Args: { p_token: string }
+        Returns: {
+          title: string
+          content: Json | null
+          content_text: string
+          word_count: number
+          subject: string | null
+          tags: string[]
+          updated_at: string
+        }[]
       }
       record_study_activity: {
         Args: Record<PropertyKey, never>

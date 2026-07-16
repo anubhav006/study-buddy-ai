@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Check, Monitor, Moon, Palette, Sun, Type } from "lucide-react";
 import {
   SegmentedRow,
@@ -14,32 +13,10 @@ import {
   type FontSize,
   type ThemeMode,
 } from "@/lib/use-preferences";
-import { useTheme } from "@/hooks/use-theme";
 import { cn } from "@/lib/utils";
-
-/** Resolve a theme mode into the concrete light/dark value, honouring the OS. */
-function resolveTheme(mode: ThemeMode): "light" | "dark" {
-  if (mode === "system") {
-    if (typeof window === "undefined") return "light";
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-  return mode;
-}
 
 export function AppearanceSection() {
   const { prefs, update } = usePreferences();
-  const { setTheme } = useTheme();
-
-  // Keep the live document theme in sync with the stored preference, including
-  // reacting to OS changes while "System" is selected.
-  useEffect(() => {
-    setTheme(resolveTheme(prefs.theme));
-    if (prefs.theme !== "system" || typeof window === "undefined") return;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => setTheme(mq.matches ? "dark" : "light");
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [prefs.theme, setTheme]);
 
   return (
     <SettingsSection

@@ -1,28 +1,22 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
+import { resolveTheme, usePreferences } from "@/lib/use-preferences";
 
 export type Theme = "light" | "dark";
 
-const STORAGE_KEY = "studyai-theme";
-
-function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "light";
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (stored === "light" || stored === "dark") return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-// Light/dark theme toggle. Applies the `.dark` class to <html> (the palette's
-// custom variant) and persists the choice to localStorage.
+// Light/dark theme control. Thin wrapper over the shared preferences store so
+// the top-nav toggle and Settings → Appearance stay in sync (single source of
+// truth: prefs.theme, applied to <html> by applyAppearance).
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const { prefs, update } = usePreferences();
+  const theme = resolveTheme(prefs.theme);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
-    window.localStorage.setItem(STORAGE_KEY, theme);
-  }, [theme]);
+  const setTheme = useCallback((t: Theme) => update({ theme: t }), [update]);
 
-  const toggle = useCallback(() => setTheme((t) => (t === "dark" ? "light" : "dark")), []);
+  // Toggling from "system" pins the opposite of the current resolved value.
+  const toggle = useCallback(
+    () => update({ theme: resolveTheme(prefs.theme) === "dark" ? "light" : "dark" }),
+    [prefs.theme, update],
+  );
 
   return { theme, setTheme, toggle };
 }

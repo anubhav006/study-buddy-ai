@@ -1,24 +1,8 @@
-import {
-  createFileRoute,
-  Link,
-  Outlet,
-  redirect,
-  useLocation,
-  useNavigate,
-} from "@tanstack/react-router";
-import {
-  BookOpen,
-  FileText,
-  GraduationCap,
-  LayoutDashboard,
-  LogOut,
-  MessagesSquare,
-  Settings,
-} from "lucide-react";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/hooks/use-auth";
-import { Button } from "@/components/ui/button";
+import { AppSidebar } from "@/components/app-sidebar";
 import { TopNav } from "@/components/top-nav";
+import { usePreferences } from "@/lib/use-preferences";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_app")({
@@ -31,62 +15,17 @@ export const Route = createFileRoute("/_app")({
 });
 
 function AppLayout() {
-  const { user } = useAuth();
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  async function signOut() {
-    await supabase.auth.signOut();
-    navigate({ to: "/" });
-  }
-
-  const nav = [
-    { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { to: "/documents", label: "Documents", icon: FileText },
-    { to: "/flashcards", label: "Flashcards", icon: BookOpen },
-    { to: "/quizzes", label: "Quizzes", icon: GraduationCap },
-    { to: "/settings", label: "Settings", icon: Settings },
-  ];
+  const { prefs } = usePreferences();
 
   return (
     <div className="min-h-screen bg-background">
-      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-border bg-sidebar text-sidebar-foreground md:flex">
-        <Link to="/dashboard" className="flex items-center gap-2 px-6 py-6">
-          <span className="grid h-9 w-9 place-items-center rounded-md bg-primary text-primary-foreground">
-            <MessagesSquare className="h-5 w-5" />
-          </span>
-          <span className="font-display text-2xl">StudyAI</span>
-        </Link>
-        <nav className="flex-1 space-y-1 px-3">
-          {nav.map((n) => {
-            const active = location.pathname.startsWith(n.to);
-            const Icon = n.icon;
-            return (
-              <Link
-                key={n.to}
-                to={n.to}
-                className={cn(
-                  "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                  active
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                    : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
-                )}
-              >
-                <Icon className="h-4 w-4" />
-                {n.label}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="border-t border-sidebar-border p-4">
-          <div className="mb-3 truncate text-xs text-muted-foreground">{user?.email}</div>
-          <Button variant="ghost" size="sm" className="w-full justify-start" onClick={signOut}>
-            <LogOut className="mr-2 h-4 w-4" /> Sign out
-          </Button>
-        </div>
-      </aside>
-
-      <div className="md:pl-64">
+      <AppSidebar />
+      <div
+        className={cn(
+          "transition-[padding] duration-300 ease-in-out",
+          prefs.sidebarCollapsed ? "md:pl-20" : "md:pl-[280px]",
+        )}
+      >
         <TopNav />
         <main className="mx-auto max-w-6xl px-6 py-8">
           <Outlet />

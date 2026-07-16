@@ -185,10 +185,21 @@ function readStored(): Preferences {
   }
 }
 
+/** Resolve a theme mode into the concrete light/dark value, honouring the OS. */
+export function resolveTheme(mode: ThemeMode): "light" | "dark" {
+  if (mode === "system") {
+    if (typeof window === "undefined") return "light";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  return mode;
+}
+
 /** Reflect appearance choices onto the document root so they take effect app-wide. */
 export function applyAppearance(prefs: Preferences) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
+
+  root.classList.toggle("dark", resolveTheme(prefs.theme) === "dark");
 
   const accent = ACCENTS.find((a) => a.key === prefs.accent) ?? ACCENTS[0];
   root.style.setProperty("--accent", accent.value);
