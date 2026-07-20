@@ -85,12 +85,12 @@ export function AboutSection() {
       id="about"
       icon={FileText}
       title="About"
-      description="Version details and what's new in StudyAI."
+      description="Version details and what's new in DocTutor."
     >
       <div className="flex items-center justify-between border-b border-border/50 py-4">
         <div>
           <div className="text-sm font-medium">App version</div>
-          <div className="text-sm text-muted-foreground">StudyAI for Web</div>
+          <div className="text-sm text-muted-foreground">DocTutor for Web</div>
         </div>
         <span className="rounded-lg bg-muted px-3 py-1 font-mono text-sm">v2.4.0</span>
       </div>

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { GraduationCap, Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrandMark, BrandWordmark } from "@/components/brand";
 import { useTheme } from "@/hooks/use-theme";
 import { cn } from "@/lib/utils";
 
@@ -35,11 +36,9 @@ export function LandingNav() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="StudyAI home">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary/70 text-primary-foreground shadow-md">
-            <GraduationCap className="h-5 w-5" />
-          </span>
-          <span className="font-display text-xl font-bold tracking-tight">StudyAI</span>
+        <Link to="/" className="group/brand flex items-center gap-2.5" aria-label="DocTutor home">
+          <BrandMark size="md" />
+          <BrandWordmark className="text-xl" />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">

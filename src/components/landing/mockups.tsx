@@ -44,7 +44,7 @@ export function DashboardScreen() {
       aria-hidden
       className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-card text-left shadow-2xl"
     >
-      <WindowChrome title="studyai.app/dashboard" />
+      <WindowChrome title="doctutor.app/dashboard" />
       <div className="flex flex-1 min-h-0">
         <div className="hidden w-36 shrink-0 flex-col gap-1.5 border-r border-border/60 bg-muted/40 p-3 sm:flex">
           {[

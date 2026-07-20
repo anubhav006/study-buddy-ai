@@ -59,7 +59,7 @@ export function StorageSection() {
       // Clear cached query data and non-preference caches; keep auth + prefs.
       qc.clear();
       Object.keys(localStorage)
-        .filter((k) => k.startsWith("studyai-cache"))
+        .filter((k) => k.startsWith("doctutor-cache"))
         .forEach((k) => localStorage.removeItem(k));
       toast.success("Cache cleared");
     } catch {

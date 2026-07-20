@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, GraduationCap, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Check, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrandMark, BrandWordmark } from "@/components/brand";
 import {
   Accordion,
   AccordionContent,
@@ -20,7 +21,7 @@ const TESTIMONIALS = [
     initials: "SC",
     tint: "bg-rose-500/15 text-rose-500",
     quote:
-      "I uploaded my entire anatomy textbook and StudyAI built 400 flashcards overnight. My midterm score went from a B- to an A. I genuinely don't study without it anymore.",
+      "I uploaded my entire anatomy textbook and DocTutor built 400 flashcards overnight. My midterm score went from a B- to an A. I genuinely don't study without it anymore.",
   },
   {
     name: "Miguel Alvarez",
@@ -250,7 +251,7 @@ export function Pricing() {
 const FAQS = [
   {
     q: "What file formats are supported?",
-    a: "StudyAI supports PDF, DOCX, and plain text (TXT) files. Upload lecture slides, textbooks, handwritten notes exported as PDF, or paste text directly — we handle documents up to hundreds of pages.",
+    a: "DocTutor supports PDF, DOCX, and plain text (TXT) files. Upload lecture slides, textbooks, handwritten notes exported as PDF, or paste text directly — we handle documents up to hundreds of pages.",
   },
   {
     q: "How does AI generate quizzes?",
@@ -266,7 +267,7 @@ const FAQS = [
   },
   {
     q: "Does it work on mobile?",
-    a: "Yes — StudyAI is fully responsive and works in any modern mobile browser. Review flashcards on the bus, take a quick quiz between classes, and pick up exactly where you left off on your laptop.",
+    a: "Yes — DocTutor is fully responsive and works in any modern mobile browser. Review flashcards on the bus, take a quick quiz between classes, and pick up exactly where you left off on your laptop.",
   },
 ];
 
@@ -422,11 +423,13 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 py-14 md:px-8">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
-            <Link to="/" className="flex items-center gap-2.5" aria-label="StudyAI home">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary/70 text-primary-foreground">
-                <GraduationCap className="h-5 w-5" />
-              </span>
-              <span className="font-display text-xl font-bold">StudyAI</span>
+            <Link
+              to="/"
+              className="group/brand flex items-center gap-2.5"
+              aria-label="DocTutor home"
+            >
+              <BrandMark size="md" />
+              <BrandWordmark className="text-xl" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               The AI-powered learning platform that turns your study materials into summaries,
@@ -468,7 +471,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/60 pt-7 sm:flex-row">
-          <p className="text-xs text-muted-foreground">© 2026 StudyAI. All rights reserved.</p>
+          <p className="text-xs text-muted-foreground">© 2026 DocTutor. All rights reserved.</p>
           <p className="text-xs text-muted-foreground">
             Made for students who want to learn faster.
           </p>

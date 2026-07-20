@@ -1,8 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { GraduationCap } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { BrandMark, BrandWordmark } from "@/components/brand";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,8 +11,8 @@ export const Route = createFileRoute("/reset-password")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Reset password — StudyAI" },
-      { name: "description", content: "Choose a new password for your StudyAI account." },
+      { title: "Reset password — DocTutor" },
+      { name: "description", content: "Choose a new password for your DocTutor account." },
     ],
   }),
   component: ResetPasswordPage,
@@ -52,9 +52,9 @@ function ResetPasswordPage() {
   return (
     <div className="flex min-h-screen items-center justify-center p-6">
       <div className="w-full max-w-md space-y-6">
-        <div className="flex items-center gap-2">
-          <GraduationCap className="h-6 w-6" />
-          <span className="font-display text-xl">StudyAI</span>
+        <div className="group/brand flex items-center gap-2">
+          <BrandMark size="sm" />
+          <BrandWordmark className="text-xl" />
         </div>
         <div>
           <h1 className="font-display text-3xl">Choose a new password</h1>

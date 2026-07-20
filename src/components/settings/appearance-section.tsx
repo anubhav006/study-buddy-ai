@@ -23,7 +23,7 @@ export function AppearanceSection() {
       id="appearance"
       icon={Palette}
       title="Appearance"
-      description="Personalise how StudyAI looks. Changes apply instantly and autosave."
+      description="Personalise how DocTutor looks. Changes apply instantly and autosave."
     >
       {/* Theme */}
       <SegmentedRow<ThemeMode>

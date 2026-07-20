@@ -58,7 +58,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { generateSummary, generateFlashcards, generateQuiz } from "@/lib/ai.functions";
 import { cn } from "@/lib/utils";
 
-const FAV_KEY = "studyai-fav-docs";
+const FAV_KEY = "doctutor-fav-docs";
 
 type Doc = {
   id: string;

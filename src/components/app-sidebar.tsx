@@ -11,7 +11,6 @@ import {
   CreditCard,
   FileText,
   Folder,
-  GraduationCap,
   LayoutDashboard,
   Layers,
   LogOut,
@@ -37,6 +36,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { BrandMark, BrandWordmark } from "@/components/brand";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { usePreferences } from "@/lib/use-preferences";
@@ -73,7 +73,7 @@ const SECTIONS: NavSection[] = [
     items: [
       { label: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
       { label: "Documents", icon: FileText, to: "/documents" },
-      { label: "AI Chat", icon: MessagesSquare, to: "/documents" },
+      { label: "AI Chat", icon: MessagesSquare, to: "/chat" },
       { label: "Notes", icon: NotebookPen, to: "/notes" },
     ],
   },
@@ -183,18 +183,14 @@ export function AppSidebar() {
           <div className={cn("flex items-center py-4", collapsed ? "flex-col gap-2" : "gap-2.5")}>
             <Link
               to="/dashboard"
-              className="flex min-w-0 flex-1 items-center gap-2.5"
-              aria-label="StudyAI dashboard"
+              className="group/brand flex min-w-0 flex-1 items-center gap-2.5"
+              aria-label="DocTutor dashboard"
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary/70 text-primary-foreground shadow-md transition-transform duration-200 hover:scale-105">
-                <GraduationCap className="h-5 w-5" />
-              </span>
+              <BrandMark size="lg" />
               {!collapsed && (
                 <span className="min-w-0">
-                  <span className="block truncate font-display text-lg font-bold leading-tight">
-                    StudyAI
-                  </span>
-                  <span className="block truncate text-[11px] font-medium text-muted-foreground">
+                  <BrandWordmark className="block truncate text-lg leading-tight" />
+                  <span className="block truncate text-[11px] font-medium tracking-wide text-muted-foreground">
                     AI Learning Platform
                   </span>
                 </span>
@@ -350,11 +346,11 @@ function SidebarItem({
   counts: Counts;
   activePath: string;
 }) {
-  // Aliased items (AI Chat, Analytics, Recent Files point at existing routes)
-  // never light up — only the canonical item for a path shows as active.
+  // Aliased items (Analytics, Recent Files point at existing routes) never
+  // light up — only the canonical item for a path shows as active.
   const active = useMemo(() => {
     if (!item.to) return false;
-    if (["AI Chat", "Analytics", "Recent Files", "Profile"].includes(item.label)) return false;
+    if (["Analytics", "Recent Files", "Profile"].includes(item.label)) return false;
     return activePath.startsWith(item.to);
   }, [item, activePath]);
 

@@ -96,7 +96,7 @@ export function ProfileSection() {
       id="profile"
       icon={UserRound}
       title="Profile"
-      description="This information appears across StudyAI and on shared content."
+      description="This information appears across DocTutor and on shared content."
       footer={
         <Button onClick={() => save.mutate()} disabled={save.isPending || !user}>
           {save.isPending ? (

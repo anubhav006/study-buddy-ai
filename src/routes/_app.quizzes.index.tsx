@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BarChart3, History as HistoryIcon, LayoutDashboard, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { QuizDashboard } from "@/components/quiz/quiz-dashboard";
@@ -11,7 +11,7 @@ import { QuizGenerator } from "@/components/quiz/quiz-generator";
 
 type Tab = "dashboard" | "analytics" | "history" | "achievements";
 
-type QuizzesSearch = { tab?: Tab };
+type QuizzesSearch = { tab?: Tab; new?: boolean };
 
 const TABS: { id: Tab; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -21,22 +21,31 @@ const TABS: { id: Tab; label: string; icon: typeof LayoutDashboard }[] = [
 ];
 
 export const Route = createFileRoute("/_app/quizzes/")({
-  head: () => ({ meta: [{ title: "Quizzes — StudyAI" }] }),
+  head: () => ({ meta: [{ title: "Quizzes — DocTutor" }] }),
   validateSearch: (search: Record<string, unknown>): QuizzesSearch => ({
     tab: (["dashboard", "analytics", "history", "achievements"] as const).includes(
       search.tab as Tab,
     )
       ? (search.tab as Tab)
       : undefined,
+    new: search.new === true || search.new === "true" ? true : undefined,
   }),
   component: QuizWorkspace,
 });
 
 function QuizWorkspace() {
-  const { tab } = Route.useSearch();
+  const { tab, new: openNew } = Route.useSearch();
   const navigate = useNavigate();
   const [genOpen, setGenOpen] = useState(false);
   const active: Tab = tab ?? "dashboard";
+
+  // Deep link from the top-nav "+ Create → Generate Quiz".
+  useEffect(() => {
+    if (openNew) {
+      setGenOpen(true);
+      navigate({ to: "/quizzes", search: tab ? { tab } : {}, replace: true });
+    }
+  }, [openNew, tab, navigate]);
 
   const setTab = (t: Tab) =>
     navigate({ to: "/quizzes", search: t === "dashboard" ? {} : { tab: t } });

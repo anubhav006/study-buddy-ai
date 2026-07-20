@@ -22,7 +22,7 @@ function isSectionId(v: unknown): v is SectionId {
 }
 
 export const Route = createFileRoute("/_app/settings/")({
-  head: () => ({ meta: [{ title: "Settings — StudyAI" }] }),
+  head: () => ({ meta: [{ title: "Settings — DocTutor" }] }),
   validateSearch: (search: Record<string, unknown>): SettingsSearch => ({
     section: isSectionId(search.section) ? search.section : "profile",
   }),

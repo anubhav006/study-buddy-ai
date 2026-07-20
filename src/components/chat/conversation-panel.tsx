@@ -14,7 +14,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 
-const PIN_KEY = "studyai-pinned-chats";
+const PIN_KEY = "doctutor-pinned-chats";
 
 type ConvDoc = { id: string; title: string; file_type: string; created_at: string };
 

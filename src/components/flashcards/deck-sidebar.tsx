@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { formatDistanceToNow } from "date-fns";
@@ -45,9 +45,12 @@ type DeckRow = {
 export function DeckSidebar({
   selectedDeckId,
   onSelect,
+  createSignal = 0,
 }: {
   selectedDeckId: string | null;
   onSelect: (id: string) => void;
+  /** Incremented by the route to open the "create deck" dialog (top-nav deep link). */
+  createSignal?: number;
 }) {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -58,6 +61,11 @@ export function DeckSidebar({
   const [sort, setSort] = useState<SortKey>("recent");
   const [subject, setSubject] = useState<string>("all");
   const [dialog, setDialog] = useState<null | "create" | "import">(null);
+
+  // Top-nav "+ Create → Create Flashcards" bumps this counter.
+  useEffect(() => {
+    if (createSignal > 0) setDialog("create");
+  }, [createSignal]);
 
   const decks = useQuery({
     queryKey: ["decks"],

@@ -18,7 +18,7 @@ import { buildGraded, prepareQuestions, useQuizSession } from "@/components/quiz
 import { coinsForAttempt, xpForAttempt } from "@/components/quiz/gamification";
 
 export const Route = createFileRoute("/_app/quizzes/$quizId")({
-  head: () => ({ meta: [{ title: "Quiz — StudyAI" }] }),
+  head: () => ({ meta: [{ title: "Quiz — DocTutor" }] }),
   component: QuizRunner,
 });
 

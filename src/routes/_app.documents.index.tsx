@@ -12,7 +12,7 @@ import { extractText } from "@/lib/extract-text";
 import { formatDistanceToNow } from "date-fns";
 
 export const Route = createFileRoute("/_app/documents/")({
-  head: () => ({ meta: [{ title: "Documents — StudyAI" }] }),
+  head: () => ({ meta: [{ title: "Documents — DocTutor" }] }),
   component: DocumentsPage,
 });
 

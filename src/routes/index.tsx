@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "StudyAI — Study Smarter with AI, Not Harder" },
+      { title: "DocTutor — Study Smarter with AI, Not Harder" },
       {
         name: "description",
         content:
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
         content:
           "AI study tool, flashcards, quiz generator, AI summaries, study planner, mind maps, exam prep",
       },
-      { property: "og:title", content: "StudyAI — Study Smarter with AI, Not Harder" },
+      { property: "og:title", content: "DocTutor — Study Smarter with AI, Not Harder" },
       {
         property: "og:description",
         content:
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "StudyAI — Study Smarter with AI, Not Harder" },
+      { name: "twitter:title", content: "DocTutor — Study Smarter with AI, Not Harder" },
     ],
   }),
   component: Landing,

@@ -22,6 +22,7 @@ import { Route as AppQuizzesIndexRouteImport } from './routes/_app.quizzes.index
 import { Route as AppNotesIndexRouteImport } from './routes/_app.notes.index'
 import { Route as AppFlashcardsIndexRouteImport } from './routes/_app.flashcards.index'
 import { Route as AppDocumentsIndexRouteImport } from './routes/_app.documents.index'
+import { Route as AppChatIndexRouteImport } from './routes/_app.chat.index'
 import { Route as AppQuizzesQuizIdRouteImport } from './routes/_app.quizzes.$quizId'
 import { Route as AppFlashcardsDeckIdRouteImport } from './routes/_app.flashcards.$deckId'
 import { Route as AppDocumentsDocIdRouteImport } from './routes/_app.documents.$docId'
@@ -91,6 +92,11 @@ const AppDocumentsIndexRoute = AppDocumentsIndexRouteImport.update({
   path: '/documents/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppChatIndexRoute = AppChatIndexRouteImport.update({
+  id: '/chat/',
+  path: '/chat/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppQuizzesQuizIdRoute = AppQuizzesQuizIdRouteImport.update({
   id: '/quizzes/$quizId',
   path: '/quizzes/$quizId',
@@ -124,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/documents/$docId': typeof AppDocumentsDocIdRoute
   '/flashcards/$deckId': typeof AppFlashcardsDeckIdRoute
   '/quizzes/$quizId': typeof AppQuizzesQuizIdRoute
+  '/chat/': typeof AppChatIndexRoute
   '/documents/': typeof AppDocumentsIndexRoute
   '/flashcards/': typeof AppFlashcardsIndexRoute
   '/notes/': typeof AppNotesIndexRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByTo {
   '/documents/$docId': typeof AppDocumentsDocIdRoute
   '/flashcards/$deckId': typeof AppFlashcardsDeckIdRoute
   '/quizzes/$quizId': typeof AppQuizzesQuizIdRoute
+  '/chat': typeof AppChatIndexRoute
   '/documents': typeof AppDocumentsIndexRoute
   '/flashcards': typeof AppFlashcardsIndexRoute
   '/notes': typeof AppNotesIndexRoute
@@ -162,6 +170,7 @@ export interface FileRoutesById {
   '/_app/documents/$docId': typeof AppDocumentsDocIdRoute
   '/_app/flashcards/$deckId': typeof AppFlashcardsDeckIdRoute
   '/_app/quizzes/$quizId': typeof AppQuizzesQuizIdRoute
+  '/_app/chat/': typeof AppChatIndexRoute
   '/_app/documents/': typeof AppDocumentsIndexRoute
   '/_app/flashcards/': typeof AppFlashcardsIndexRoute
   '/_app/notes/': typeof AppNotesIndexRoute
@@ -182,6 +191,7 @@ export interface FileRouteTypes {
     | '/documents/$docId'
     | '/flashcards/$deckId'
     | '/quizzes/$quizId'
+    | '/chat/'
     | '/documents/'
     | '/flashcards/'
     | '/notes/'
@@ -200,6 +210,7 @@ export interface FileRouteTypes {
     | '/documents/$docId'
     | '/flashcards/$deckId'
     | '/quizzes/$quizId'
+    | '/chat'
     | '/documents'
     | '/flashcards'
     | '/notes'
@@ -219,6 +230,7 @@ export interface FileRouteTypes {
     | '/_app/documents/$docId'
     | '/_app/flashcards/$deckId'
     | '/_app/quizzes/$quizId'
+    | '/_app/chat/'
     | '/_app/documents/'
     | '/_app/flashcards/'
     | '/_app/notes/'
@@ -329,6 +341,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDocumentsIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/chat/': {
+      id: '/_app/chat/'
+      path: '/chat'
+      fullPath: '/chat/'
+      preLoaderRoute: typeof AppChatIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/quizzes/$quizId': {
       id: '/_app/quizzes/$quizId'
       path: '/quizzes/$quizId'
@@ -366,6 +385,7 @@ interface AppRouteChildren {
   AppDocumentsDocIdRoute: typeof AppDocumentsDocIdRoute
   AppFlashcardsDeckIdRoute: typeof AppFlashcardsDeckIdRoute
   AppQuizzesQuizIdRoute: typeof AppQuizzesQuizIdRoute
+  AppChatIndexRoute: typeof AppChatIndexRoute
   AppDocumentsIndexRoute: typeof AppDocumentsIndexRoute
   AppFlashcardsIndexRoute: typeof AppFlashcardsIndexRoute
   AppNotesIndexRoute: typeof AppNotesIndexRoute
@@ -379,6 +399,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppDocumentsDocIdRoute: AppDocumentsDocIdRoute,
   AppFlashcardsDeckIdRoute: AppFlashcardsDeckIdRoute,
   AppQuizzesQuizIdRoute: AppQuizzesQuizIdRoute,
+  AppChatIndexRoute: AppChatIndexRoute,
   AppDocumentsIndexRoute: AppDocumentsIndexRoute,
   AppFlashcardsIndexRoute: AppFlashcardsIndexRoute,
   AppNotesIndexRoute: AppNotesIndexRoute,

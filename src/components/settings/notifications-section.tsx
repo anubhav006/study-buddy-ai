@@ -10,7 +10,7 @@ export function NotificationsSection() {
       id="notifications"
       icon={Bell}
       title="Notifications"
-      description="Decide what StudyAI nudges you about and how it reaches you."
+      description="Decide what DocTutor nudges you about and how it reaches you."
     >
       <ToggleRow
         label="Study reminders"

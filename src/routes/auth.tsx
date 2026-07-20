@@ -17,6 +17,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { BrandMark, BrandWordmark } from "@/components/brand";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 
@@ -28,14 +29,14 @@ export const Route = createFileRoute("/auth")({
   },
   head: () => ({
     meta: [
-      { title: "Sign in — StudyAI" },
-      { name: "description", content: "Sign in to StudyAI to upload notes and study with AI." },
+      { title: "Sign in — DocTutor" },
+      { name: "description", content: "Sign in to DocTutor to upload notes and study with AI." },
     ],
   }),
   component: AuthPage,
 });
 
-const REMEMBER_KEY = "studyai:remembered-email";
+const REMEMBER_KEY = "doctutor:remembered-email";
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
 const FEATURES = [
@@ -138,7 +139,7 @@ function AuthPage() {
     });
     setBusy(null);
     if (error) return toast.error(error.message);
-    toast.success("Account created! Welcome to StudyAI.");
+    toast.success("Account created! Welcome to DocTutor.");
     navigate({ to: "/dashboard" });
   }
 
@@ -167,7 +168,16 @@ function AuthPage() {
     });
     if (error) {
       setBusy(null);
-      toast.error(error.message || `${provider === "google" ? "Google" : "GitHub"} sign-in failed`);
+      const label = provider === "google" ? "Google" : "GitHub";
+      // Supabase returns "Unsupported provider: provider is not enabled" until
+      // the provider is configured in the dashboard (Authentication → Providers).
+      if (/not enabled/i.test(error.message)) {
+        toast.error(`${label} sign-in isn't set up yet`, {
+          description: `Enable the ${label} provider in the Supabase dashboard to use this.`,
+        });
+      } else {
+        toast.error(error.message || `${label} sign-in failed`);
+      }
     }
   }
 
@@ -186,11 +196,12 @@ function AuthPage() {
         />
 
         <div className="relative w-full max-w-[450px]">
-          <Link to="/" className="mb-8 flex items-center justify-center gap-2 md:hidden">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground shadow-md">
-              <GraduationCap className="h-5 w-5" />
-            </span>
-            <span className="font-display text-2xl">StudyAI</span>
+          <Link
+            to="/"
+            className="group/brand mb-8 flex items-center justify-center gap-2 md:hidden"
+          >
+            <BrandMark size="md" />
+            <BrandWordmark className="text-2xl" />
           </Link>
 
           <div className="glass rounded-[20px] p-6 shadow-2xl shadow-ink/10 sm:p-8">
@@ -490,7 +501,7 @@ function HeroPanel() {
         <span className="grid h-9 w-9 place-items-center rounded-md bg-accent text-accent-foreground shadow-lg shadow-gold/20">
           <GraduationCap className="h-5 w-5" />
         </span>
-        <span className="font-display text-2xl">StudyAI</span>
+        <BrandWordmark tone="inverse" className="text-2xl" />
       </Link>
 
       <div className="relative my-8 space-y-10">
@@ -518,7 +529,7 @@ function HeroPanel() {
         </ul>
       </div>
 
-      <div className="relative text-xs text-parchment/50">© 2026 StudyAI</div>
+      <div className="relative text-xs text-parchment/50">© 2026 DocTutor</div>
     </div>
   );
 }
@@ -542,7 +553,7 @@ function HeroIllustration() {
           </div>
           <div className="w-fit max-w-[85%] rounded-xl rounded-bl-sm bg-parchment/10 p-3">
             <div className="mb-2 flex items-center gap-1.5 text-[10px] font-medium text-gold">
-              <Sparkles className="h-3 w-3" /> StudyAI
+              <Sparkles className="h-3 w-3" /> DocTutor
             </div>
             <div className="space-y-1.5">
               <div className="skeleton-shimmer h-1.5 w-40 rounded-full" />

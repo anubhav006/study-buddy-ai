@@ -21,7 +21,7 @@ import {
 import { Shimmer } from "@/components/ai-elements/shimmer";
 
 export const Route = createFileRoute("/_app/chat/$docId")({
-  head: () => ({ meta: [{ title: "Chat — StudyAI" }] }),
+  head: () => ({ meta: [{ title: "Chat — DocTutor" }] }),
   component: ChatPage,
 });
 
@@ -117,7 +117,7 @@ function ChatWindow({
     <div className="mx-auto flex h-[calc(100vh-8rem)] w-full max-w-5xl flex-col gap-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link to="/documents" className="text-muted-foreground hover:text-foreground">
+          <Link to="/chat" className="text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>

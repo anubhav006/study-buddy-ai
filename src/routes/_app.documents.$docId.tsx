@@ -11,7 +11,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { generateSummary, generateFlashcards, generateQuiz } from "@/lib/ai.functions";
 
 export const Route = createFileRoute("/_app/documents/$docId")({
-  head: () => ({ meta: [{ title: "Document — StudyAI" }] }),
+  head: () => ({ meta: [{ title: "Document — DocTutor" }] }),
   component: DocumentDetail,
 });
 

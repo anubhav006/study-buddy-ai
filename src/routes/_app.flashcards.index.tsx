@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BarChart3, Layers, PanelLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,22 +11,32 @@ import { StudyStats } from "@/components/flashcards/study-stats";
 import { FlashcardsEmptyState } from "@/components/flashcards/empty-state";
 import type { SessionSummary } from "@/components/flashcards/use-review-session";
 
-type FlashcardsSearch = { deck?: string };
+type FlashcardsSearch = { deck?: string; new?: boolean };
 
 export const Route = createFileRoute("/_app/flashcards/")({
-  head: () => ({ meta: [{ title: "Flashcards — StudyAI" }] }),
+  head: () => ({ meta: [{ title: "Flashcards — DocTutor" }] }),
   validateSearch: (search: Record<string, unknown>): FlashcardsSearch => ({
     deck: typeof search.deck === "string" ? search.deck : undefined,
+    new: search.new === true || search.new === "true" ? true : undefined,
   }),
   component: FlashcardsWorkspace,
 });
 
 function FlashcardsWorkspace() {
-  const { deck } = Route.useSearch();
+  const { deck, new: openNew } = Route.useSearch();
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [session, setSession] = useState<SessionSummary | null>(null);
   const [deckSheet, setDeckSheet] = useState(false);
+  // Deep link from the top-nav "+ Create → Create Flashcards".
+  const [createSignal, setCreateSignal] = useState(0);
+
+  useEffect(() => {
+    if (openNew) {
+      setCreateSignal((n) => n + 1);
+      navigate({ to: "/flashcards", search: deck ? { deck } : {}, replace: true });
+    }
+  }, [openNew, deck, navigate]);
 
   const onSession = useCallback((s: SessionSummary | null) => setSession(s), []);
 
@@ -60,7 +70,9 @@ function FlashcardsWorkspace() {
     );
   }
 
-  const sidebar = <DeckSidebar selectedDeckId={deck ?? null} onSelect={selectDeck} />;
+  const sidebar = (
+    <DeckSidebar selectedDeckId={deck ?? null} onSelect={selectDeck} createSignal={createSignal} />
+  );
 
   return (
     <div className="-mt-2">

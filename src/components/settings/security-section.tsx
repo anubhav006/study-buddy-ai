@@ -18,7 +18,7 @@ const DEVICES = [
   {
     id: "phone",
     icon: Smartphone,
-    name: "StudyAI · iPhone",
+    name: "DocTutor · iPhone",
     location: "Mumbai, IN · 2 hours ago",
     current: false,
   },
@@ -60,7 +60,7 @@ export function SecuritySection() {
       />
       <ToggleRow
         label="Share anonymous usage data"
-        hint="Help improve StudyAI with anonymised analytics."
+        hint="Help improve DocTutor with anonymised analytics."
         checked={prefs.shareUsageData}
         onCheckedChange={(v) => update({ shareUsageData: v })}
       />

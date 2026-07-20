@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 /*
- * StudyAI — user preferences store.
+ * DocTutor — user preferences store.
  *
  * The `profiles` table only persists a couple of fields (display name, avatar),
  * so every richer preference the Settings page exposes is kept here: a single
@@ -114,7 +114,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   shareUsageData: true,
 };
 
-const STORAGE_KEY = "studyai-preferences";
+const STORAGE_KEY = "doctutor-preferences";
 
 /* ---------- option catalogues (shared by the section components) ---------- */
 

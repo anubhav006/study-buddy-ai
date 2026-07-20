@@ -181,7 +181,7 @@ export const askAboutNote = createServerFn({ method: "POST" })
       : "";
     const { text } = await generateText({
       model: model(),
-      prompt: `You are StudyAI, a focused study tutor. Answer the student's question using the note below (and the linked document if provided). Be clear and concise. ${MD_STYLE}\n\n${grounding(note)}${focus}\n\nQuestion: ${data.question}`,
+      prompt: `You are DocTutor, a focused study tutor. Answer the student's question using the note below (and the linked document if provided). Be clear and concise. ${MD_STYLE}\n\n${grounding(note)}${focus}\n\nQuestion: ${data.question}`,
     });
     await logAiAction(supabase, context.userId, note.id, "ask", {
       question: data.question.slice(0, 200),

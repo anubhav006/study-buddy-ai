@@ -130,7 +130,7 @@ export function AccountSection() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "studyai-account-data.json";
+    a.download = "doctutor-account-data.json";
     a.click();
     URL.revokeObjectURL(url);
     toast.success("Your data export has started");

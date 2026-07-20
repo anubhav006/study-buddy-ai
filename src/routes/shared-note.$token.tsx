@@ -3,9 +3,10 @@ import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { EditorContent, useEditor } from "@tiptap/react";
 import { format } from "date-fns";
-import { FileQuestion, GraduationCap } from "lucide-react";
+import { FileQuestion } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { BrandMark, BrandWordmark } from "@/components/brand";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
 import { noteExtensions } from "@/lib/notes/tiptap-extensions";
@@ -23,7 +24,7 @@ type SharedNote = {
 export const Route = createFileRoute("/shared-note/$token")({
   ssr: false,
   head: () => ({
-    meta: [{ title: "Shared note — StudyAI" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Shared note — DocTutor" }, { name: "robots", content: "noindex" }],
   }),
   component: SharedNotePage,
 });
@@ -61,11 +62,12 @@ function SharedNotePage() {
     <div className="min-h-screen bg-background paper-grain">
       <header className="border-b border-border bg-card/70 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-3">
-          <Link to="/" className="flex items-center gap-2 font-display text-lg">
-            <GraduationCap className="h-5 w-5 text-accent" /> StudyAI
+          <Link to="/" className="group/brand flex items-center gap-2">
+            <BrandMark size="sm" />
+            <BrandWordmark className="text-lg" />
           </Link>
           <Button asChild size="sm" variant="outline" className="rounded-lg">
-            <Link to="/auth">Try StudyAI</Link>
+            <Link to="/auth">Try DocTutor</Link>
           </Button>
         </div>
       </header>

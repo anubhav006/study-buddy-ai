@@ -8,7 +8,7 @@ import { useCountUp } from "@/hooks/use-count-up";
 import { cn } from "@/lib/utils";
 
 const STORAGE_QUOTA_BYTES = 100 * 1024 * 1024; // 100 MB display quota
-const BEST_STREAK_KEY = "studyai-best-streak";
+const BEST_STREAK_KEY = "doctutor-best-streak";
 
 // A gentle, deterministic series that rises toward `end` — used to give each
 // card a lively sparkline without inventing fake historical rows.

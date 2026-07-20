@@ -36,7 +36,7 @@ export const Route = createFileRoute("/api/chat")({
         if (!key) return new Response("Missing GEMINI_API_KEY", { status: 500 });
 
         const excerpt = (doc.extracted_text ?? "").slice(0, 60_000);
-        const system = `You are StudyAI, a focused study tutor. Answer the student's questions strictly using the document below titled "${doc.title}". Cite passages briefly when useful. If the document does not contain an answer, say so honestly.\n\n=== DOCUMENT START ===\n${excerpt}\n=== DOCUMENT END ===`;
+        const system = `You are DocTutor, a focused study tutor. Answer the student's questions strictly using the document below titled "${doc.title}". Cite passages briefly when useful. If the document does not contain an answer, say so honestly.\n\n=== DOCUMENT START ===\n${excerpt}\n=== DOCUMENT END ===`;
 
         const provider = createAiProvider(key);
         const result = streamText({

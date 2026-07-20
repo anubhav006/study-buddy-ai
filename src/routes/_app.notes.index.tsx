@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 type NotesSearch = { note?: string };
 
 export const Route = createFileRoute("/_app/notes/")({
-  head: () => ({ meta: [{ title: "Notes — StudyAI" }] }),
+  head: () => ({ meta: [{ title: "Notes — DocTutor" }] }),
   validateSearch: (search: Record<string, unknown>): NotesSearch => ({
     note: typeof search.note === "string" ? search.note : undefined,
   }),

@@ -203,7 +203,7 @@ const STEPS = [
     icon: Upload,
     step: "Step 1",
     title: "Upload Documents",
-    body: "Drop in PDFs, DOCX, or plain notes. StudyAI reads every page in seconds.",
+    body: "Drop in PDFs, DOCX, or plain notes. DocTutor reads every page in seconds.",
   },
   {
     icon: Sparkles,
@@ -296,7 +296,7 @@ export function Showcase() {
           id="showcase-heading"
           eyebrow="Product tour"
           title="One platform. Every study tool."
-          subtitle="Switch between workspaces to see how StudyAI keeps your entire study life in one place."
+          subtitle="Switch between workspaces to see how DocTutor keeps your entire study life in one place."
         />
 
         <Reveal className="mt-12">
@@ -422,7 +422,7 @@ export function Benefits() {
   );
 }
 
-/* ── Why choose StudyAI (comparison) ──────────────────────────────────── */
+/* ── Why choose DocTutor (comparison) ──────────────────────────────────── */
 
 const COMPARISON = [
   {
@@ -459,14 +459,14 @@ export function WhyChoose() {
       <div className="mx-auto max-w-5xl px-5 md:px-8">
         <SectionHeading
           id="why-heading"
-          eyebrow="Why StudyAI"
-          title="Traditional studying vs. StudyAI"
+          eyebrow="Why DocTutor"
+          title="Traditional studying vs. DocTutor"
           subtitle="Same syllabus. Same exam. A completely different way to prepare."
         />
         <Reveal className="mt-14">
           <div className="overflow-hidden rounded-[20px] border border-border/60 shadow-lg">
             <table className="w-full border-collapse text-sm">
-              <caption className="sr-only">Comparison of traditional studying and StudyAI</caption>
+              <caption className="sr-only">Comparison of traditional studying and DocTutor</caption>
               <thead>
                 <tr className="bg-muted/60">
                   <th scope="col" className="w-1/3 px-5 py-4 text-left font-display font-semibold">
@@ -483,7 +483,7 @@ export function WhyChoose() {
                     className="w-1/3 bg-primary px-5 py-4 text-left font-display font-semibold text-primary-foreground"
                   >
                     <span className="flex items-center gap-1.5">
-                      <Sparkles className="h-4 w-4 text-accent" /> With StudyAI
+                      <Sparkles className="h-4 w-4 text-accent" /> With DocTutor
                     </span>
                   </th>
                 </tr>

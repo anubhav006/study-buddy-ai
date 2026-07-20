@@ -42,7 +42,7 @@ export function AISection() {
       id="ai"
       icon={Sparkles}
       title="AI Preferences"
-      description="Tune how StudyAI generates summaries, flashcards and quizzes for you."
+      description="Tune how DocTutor generates summaries, flashcards and quizzes for you."
     >
       <SelectRow
         label="Default AI model"

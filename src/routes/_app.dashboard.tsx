@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 
 export const Route = createFileRoute("/_app/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard — StudyAI" }] }),
+  head: () => ({ meta: [{ title: "Dashboard — DocTutor" }] }),
   component: Dashboard,
 });
 
@@ -32,7 +32,7 @@ function Dashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-4xl">👋 Welcome back, {greeting}</h1>
+        <h1 className="font-display text-4xl">Welcome back, {greeting}</h1>
         <p className="mt-2 text-muted-foreground">Continue learning where you left off.</p>
       </div>
 

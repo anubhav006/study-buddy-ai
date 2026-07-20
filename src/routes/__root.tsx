@@ -79,9 +79,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "StudyAI — Your AI-Powered Study Assistant" },
-      { name: "description", content: "Upload notes, chat with your documents, generate summaries, flashcards, and quizzes. Study smarter with StudyAI." },
-      { property: "og:title", content: "StudyAI — Your AI-Powered Study Assistant" },
+      { title: "DocTutor — Your AI-Powered Study Assistant" },
+      { name: "description", content: "Upload notes, chat with your documents, generate summaries, flashcards, and quizzes. Study smarter with DocTutor." },
+      { property: "og:title", content: "DocTutor — Your AI-Powered Study Assistant" },
       { property: "og:description", content: "Upload notes, chat with your documents, generate summaries, flashcards, and quizzes." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
