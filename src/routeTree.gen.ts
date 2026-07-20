@@ -14,10 +14,12 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SharedNoteTokenRouteImport } from './routes/shared-note.$token'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app.settings.index'
 import { Route as AppQuizzesIndexRouteImport } from './routes/_app.quizzes.index'
+import { Route as AppNotesIndexRouteImport } from './routes/_app.notes.index'
 import { Route as AppFlashcardsIndexRouteImport } from './routes/_app.flashcards.index'
 import { Route as AppDocumentsIndexRouteImport } from './routes/_app.documents.index'
 import { Route as AppQuizzesQuizIdRouteImport } from './routes/_app.quizzes.$quizId'
@@ -49,6 +51,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SharedNoteTokenRoute = SharedNoteTokenRouteImport.update({
+  id: '/shared-note/$token',
+  path: '/shared-note/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -67,6 +74,11 @@ const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
 const AppQuizzesIndexRoute = AppQuizzesIndexRouteImport.update({
   id: '/quizzes/',
   path: '/quizzes/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNotesIndexRoute = AppNotesIndexRouteImport.update({
+  id: '/notes/',
+  path: '/notes/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppFlashcardsIndexRoute = AppFlashcardsIndexRouteImport.update({
@@ -107,12 +119,14 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dashboard': typeof AppDashboardRoute
   '/api/chat': typeof ApiChatRoute
+  '/shared-note/$token': typeof SharedNoteTokenRoute
   '/chat/$docId': typeof AppChatDocIdRoute
   '/documents/$docId': typeof AppDocumentsDocIdRoute
   '/flashcards/$deckId': typeof AppFlashcardsDeckIdRoute
   '/quizzes/$quizId': typeof AppQuizzesQuizIdRoute
   '/documents/': typeof AppDocumentsIndexRoute
   '/flashcards/': typeof AppFlashcardsIndexRoute
+  '/notes/': typeof AppNotesIndexRoute
   '/quizzes/': typeof AppQuizzesIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
 }
@@ -123,12 +137,14 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dashboard': typeof AppDashboardRoute
   '/api/chat': typeof ApiChatRoute
+  '/shared-note/$token': typeof SharedNoteTokenRoute
   '/chat/$docId': typeof AppChatDocIdRoute
   '/documents/$docId': typeof AppDocumentsDocIdRoute
   '/flashcards/$deckId': typeof AppFlashcardsDeckIdRoute
   '/quizzes/$quizId': typeof AppQuizzesQuizIdRoute
   '/documents': typeof AppDocumentsIndexRoute
   '/flashcards': typeof AppFlashcardsIndexRoute
+  '/notes': typeof AppNotesIndexRoute
   '/quizzes': typeof AppQuizzesIndexRoute
   '/settings': typeof AppSettingsIndexRoute
 }
@@ -141,12 +157,14 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/api/chat': typeof ApiChatRoute
+  '/shared-note/$token': typeof SharedNoteTokenRoute
   '/_app/chat/$docId': typeof AppChatDocIdRoute
   '/_app/documents/$docId': typeof AppDocumentsDocIdRoute
   '/_app/flashcards/$deckId': typeof AppFlashcardsDeckIdRoute
   '/_app/quizzes/$quizId': typeof AppQuizzesQuizIdRoute
   '/_app/documents/': typeof AppDocumentsIndexRoute
   '/_app/flashcards/': typeof AppFlashcardsIndexRoute
+  '/_app/notes/': typeof AppNotesIndexRoute
   '/_app/quizzes/': typeof AppQuizzesIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
 }
@@ -159,12 +177,14 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/dashboard'
     | '/api/chat'
+    | '/shared-note/$token'
     | '/chat/$docId'
     | '/documents/$docId'
     | '/flashcards/$deckId'
     | '/quizzes/$quizId'
     | '/documents/'
     | '/flashcards/'
+    | '/notes/'
     | '/quizzes/'
     | '/settings/'
   fileRoutesByTo: FileRoutesByTo
@@ -175,12 +195,14 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/dashboard'
     | '/api/chat'
+    | '/shared-note/$token'
     | '/chat/$docId'
     | '/documents/$docId'
     | '/flashcards/$deckId'
     | '/quizzes/$quizId'
     | '/documents'
     | '/flashcards'
+    | '/notes'
     | '/quizzes'
     | '/settings'
   id:
@@ -192,12 +214,14 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/_app/dashboard'
     | '/api/chat'
+    | '/shared-note/$token'
     | '/_app/chat/$docId'
     | '/_app/documents/$docId'
     | '/_app/flashcards/$deckId'
     | '/_app/quizzes/$quizId'
     | '/_app/documents/'
     | '/_app/flashcards/'
+    | '/_app/notes/'
     | '/_app/quizzes/'
     | '/_app/settings/'
   fileRoutesById: FileRoutesById
@@ -209,6 +233,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiChatRoute: typeof ApiChatRoute
+  SharedNoteTokenRoute: typeof SharedNoteTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -248,6 +273,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shared-note/$token': {
+      id: '/shared-note/$token'
+      path: '/shared-note/$token'
+      fullPath: '/shared-note/$token'
+      preLoaderRoute: typeof SharedNoteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -274,6 +306,13 @@ declare module '@tanstack/react-router' {
       path: '/quizzes'
       fullPath: '/quizzes/'
       preLoaderRoute: typeof AppQuizzesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/notes/': {
+      id: '/_app/notes/'
+      path: '/notes'
+      fullPath: '/notes/'
+      preLoaderRoute: typeof AppNotesIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/flashcards/': {
@@ -329,6 +368,7 @@ interface AppRouteChildren {
   AppQuizzesQuizIdRoute: typeof AppQuizzesQuizIdRoute
   AppDocumentsIndexRoute: typeof AppDocumentsIndexRoute
   AppFlashcardsIndexRoute: typeof AppFlashcardsIndexRoute
+  AppNotesIndexRoute: typeof AppNotesIndexRoute
   AppQuizzesIndexRoute: typeof AppQuizzesIndexRoute
   AppSettingsIndexRoute: typeof AppSettingsIndexRoute
 }
@@ -341,6 +381,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppQuizzesQuizIdRoute: AppQuizzesQuizIdRoute,
   AppDocumentsIndexRoute: AppDocumentsIndexRoute,
   AppFlashcardsIndexRoute: AppFlashcardsIndexRoute,
+  AppNotesIndexRoute: AppNotesIndexRoute,
   AppQuizzesIndexRoute: AppQuizzesIndexRoute,
   AppSettingsIndexRoute: AppSettingsIndexRoute,
 }
@@ -354,6 +395,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiChatRoute: ApiChatRoute,
+  SharedNoteTokenRoute: SharedNoteTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

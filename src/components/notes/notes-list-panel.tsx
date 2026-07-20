@@ -210,9 +210,7 @@ export function NotesListPanel({
           </span>
         </div>
 
-        {snippet && (
-          <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{snippet}</p>
-        )}
+        {snippet && <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{snippet}</p>}
 
         <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] text-muted-foreground">
           {n.folder && (
@@ -338,8 +336,8 @@ export function NotesListPanel({
           <AlertDialogHeader>
             <AlertDialogTitle className="font-display">Delete this note?</AlertDialogTitle>
             <AlertDialogDescription>
-              "{deleteTarget?.title}" will be permanently deleted. This can't be undone — archive
-              it instead if you might need it later.
+              "{deleteTarget?.title}" will be permanently deleted. This can't be undone — archive it
+              instead if you might need it later.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -399,10 +397,7 @@ function NoteRowMenu({
             <Archive className="mr-2 h-4 w-4" /> Archive
           </DropdownMenuItem>
         )}
-        <DropdownMenuItem
-          onClick={onDelete}
-          className="text-destructive focus:text-destructive"
-        >
+        <DropdownMenuItem onClick={onDelete} className="text-destructive focus:text-destructive">
           <Trash2 className="mr-2 h-4 w-4" /> Delete
         </DropdownMenuItem>
       </DropdownMenuContent>

@@ -388,7 +388,12 @@ export function DocumentWorkspace() {
 
       {/* Content */}
       {docs.isLoading ? (
-        <div className={cn("grid gap-4", view === "grid" ? "md:grid-cols-2" : "grid-cols-1")}>
+        <div
+          className={cn(
+            "grid gap-4",
+            view === "grid" ? "md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "grid-cols-1",
+          )}
+        >
           {Array.from({ length: 4 }).map((_, i) => (
             <SkeletonCard key={i} />
           ))}
@@ -400,7 +405,12 @@ export function DocumentWorkspace() {
           No documents match your search.
         </div>
       ) : (
-        <div className={cn("grid gap-4", view === "grid" ? "md:grid-cols-2" : "grid-cols-1")}>
+        <div
+          className={cn(
+            "grid gap-4",
+            view === "grid" ? "md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "grid-cols-1",
+          )}
+        >
           {visible.map((doc, i) => (
             <DocumentCard
               key={doc.id}

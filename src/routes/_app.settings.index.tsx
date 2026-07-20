@@ -62,7 +62,7 @@ function SettingsPage() {
   const View = SECTION_VIEWS[current.id];
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       {/* Page header */}
       <header className="flex items-start gap-4">
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-sm">

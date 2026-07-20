@@ -27,7 +27,7 @@ function AppLayout() {
         )}
       >
         <TopNav />
-        <main className="mx-auto max-w-6xl px-6 py-8">
+        <main className="w-full px-4 py-8 sm:px-6 xl:px-10">
           <Outlet />
         </main>
       </div>

@@ -34,7 +34,12 @@ export function NotesEmptyState({
         <Button size="lg" className="rounded-xl" onClick={() => setDialog("document")}>
           <Sparkles className="mr-2 h-4 w-4" /> Generate from Document
         </Button>
-        <Button size="lg" variant="outline" className="rounded-xl" onClick={() => setDialog("blank")}>
+        <Button
+          size="lg"
+          variant="outline"
+          className="rounded-xl"
+          onClick={() => setDialog("blank")}
+        >
           <Plus className="mr-2 h-4 w-4" /> Blank Note
         </Button>
       </div>

@@ -50,7 +50,8 @@ function inline(nodes: TiptapNode[] | undefined): string {
       if (n.type === "text") return applyMarks(n.text ?? "", n.marks);
       if (n.type === "hardBreak") return "  \n";
       if (n.type === "inlineMath") return `$${String(n.attrs?.latex ?? "")}$`;
-      if (n.type === "image") return `![${String(n.attrs?.alt ?? "")}](${String(n.attrs?.src ?? "")})`;
+      if (n.type === "image")
+        return `![${String(n.attrs?.alt ?? "")}](${String(n.attrs?.src ?? "")})`;
       return inline(n.content);
     })
     .join("");
@@ -64,9 +65,7 @@ function block(node: TiptapNode, depth: number): string {
     case "heading":
       return `${"#".repeat(Number(node.attrs?.level ?? 1))} ${inline(node.content)}`;
     case "bulletList":
-      return (node.content ?? [])
-        .map((li) => `${indent}- ${listItem(li, depth)}`)
-        .join("\n");
+      return (node.content ?? []).map((li) => `${indent}- ${listItem(li, depth)}`).join("\n");
     case "orderedList": {
       const start = Number(node.attrs?.start ?? 1);
       return (node.content ?? [])
@@ -79,7 +78,12 @@ function block(node: TiptapNode, depth: number): string {
         .join("\n");
     case "blockquote":
       return (node.content ?? [])
-        .map((child) => block(child, depth).split("\n").map((l) => `> ${l}`).join("\n"))
+        .map((child) =>
+          block(child, depth)
+            .split("\n")
+            .map((l) => `> ${l}`)
+            .join("\n"),
+        )
         .join("\n>\n");
     case "codeBlock":
       return `\`\`\`${String(node.attrs?.language ?? "")}\n${inline(node.content)}\n\`\`\``;
@@ -112,7 +116,10 @@ function table(node: TiptapNode): string {
   const lines: string[] = [];
   rows.forEach((row, rowIndex) => {
     const cells = (row.content ?? []).map((cell) =>
-      (cell.content ?? []).map((p) => inline(p.content)).join(" ").replace(/\|/g, "\\|"),
+      (cell.content ?? [])
+        .map((p) => inline(p.content))
+        .join(" ")
+        .replace(/\|/g, "\\|"),
     );
     lines.push(`| ${cells.join(" | ")} |`);
     if (rowIndex === 0) lines.push(`| ${cells.map(() => "---").join(" | ")} |`);
@@ -140,7 +147,10 @@ export function tiptapToPlainText(doc: unknown): string {
     if (node.type && node.type !== "text" && node.type !== "hardBreak") parts.push("\n");
   };
   walk(root);
-  return parts.join("").replace(/\n{2,}/g, "\n").trim();
+  return parts
+    .join("")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
 }
 
 export function countWords(text: string): number {

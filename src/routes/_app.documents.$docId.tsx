@@ -28,7 +28,11 @@ function DocumentDetail() {
   const doc = useQuery({
     queryKey: ["document", docId],
     queryFn: async () => {
-      const { data, error } = await supabase.from("documents").select("*").eq("id", docId).maybeSingle();
+      const { data, error } = await supabase
+        .from("documents")
+        .select("*")
+        .eq("id", docId)
+        .maybeSingle();
       if (error) throw error;
       return data;
     },
@@ -91,14 +95,18 @@ function DocumentDetail() {
   if (!doc.data) return <p className="text-sm text-muted-foreground">Document not found.</p>;
 
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-5xl space-y-8">
       <div>
-        <Link to="/documents" className="mb-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+        <Link
+          to="/documents"
+          className="mb-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to library
         </Link>
         <h1 className="font-display text-4xl">{doc.data.title}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          {doc.data.file_type.toUpperCase()} · {(doc.data.char_count ?? 0).toLocaleString()} characters
+          {doc.data.file_type.toUpperCase()} · {(doc.data.char_count ?? 0).toLocaleString()}{" "}
+          characters
         </p>
       </div>
 
@@ -108,16 +116,43 @@ function DocumentDetail() {
             <MessagesSquare className="mr-2 h-4 w-4" /> Chat
           </Link>
         </Button>
-        <Button onClick={makeSummary} disabled={busy !== null} variant="secondary" className="justify-start">
-          {busy === "summary" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+        <Button
+          onClick={makeSummary}
+          disabled={busy !== null}
+          variant="secondary"
+          className="justify-start"
+        >
+          {busy === "summary" ? (
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          ) : (
+            <Sparkles className="mr-2 h-4 w-4" />
+          )}
           Summarize
         </Button>
-        <Button onClick={makeFlashcards} disabled={busy !== null} variant="secondary" className="justify-start">
-          {busy === "flashcards" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <BookOpen className="mr-2 h-4 w-4" />}
+        <Button
+          onClick={makeFlashcards}
+          disabled={busy !== null}
+          variant="secondary"
+          className="justify-start"
+        >
+          {busy === "flashcards" ? (
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          ) : (
+            <BookOpen className="mr-2 h-4 w-4" />
+          )}
           Flashcards
         </Button>
-        <Button onClick={makeQuiz} disabled={busy !== null} variant="secondary" className="justify-start">
-          {busy === "quiz" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileText className="mr-2 h-4 w-4" />}
+        <Button
+          onClick={makeQuiz}
+          disabled={busy !== null}
+          variant="secondary"
+          className="justify-start"
+        >
+          {busy === "quiz" ? (
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          ) : (
+            <FileText className="mr-2 h-4 w-4" />
+          )}
           Quiz
         </Button>
       </div>

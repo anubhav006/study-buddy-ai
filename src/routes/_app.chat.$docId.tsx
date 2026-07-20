@@ -66,10 +66,25 @@ function ChatPage() {
 
   if (history.isLoading) return <p className="text-sm text-muted-foreground">Loading…</p>;
 
-  return <ChatWindow key={docId} docId={docId} title={doc.data?.title ?? "Document"} initial={initialMessages} />;
+  return (
+    <ChatWindow
+      key={docId}
+      docId={docId}
+      title={doc.data?.title ?? "Document"}
+      initial={initialMessages}
+    />
+  );
 }
 
-function ChatWindow({ docId, title, initial }: { docId: string; title: string; initial: UIMessage[] }) {
+function ChatWindow({
+  docId,
+  title,
+  initial,
+}: {
+  docId: string;
+  title: string;
+  initial: UIMessage[];
+}) {
   const transport = useMemo(
     () =>
       new DefaultChatTransport({
@@ -99,7 +114,7 @@ function ChatWindow({ docId, title, initial }: { docId: string; title: string; i
   }
 
   return (
-    <div className="flex h-[calc(100vh-8rem)] flex-col gap-4">
+    <div className="mx-auto flex h-[calc(100vh-8rem)] w-full max-w-5xl flex-col gap-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Link to="/documents" className="text-muted-foreground hover:text-foreground">

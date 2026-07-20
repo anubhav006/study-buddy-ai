@@ -21,7 +21,10 @@ function safeFilename(title: string) {
 
 export function exportMarkdown(note: ExportableNote) {
   const md = `# ${note.title}\n\n${tiptapToMarkdown(note.content)}\n`;
-  download(`${safeFilename(note.title)}.md`, new Blob([md], { type: "text/markdown;charset=utf-8" }));
+  download(
+    `${safeFilename(note.title)}.md`,
+    new Blob([md], { type: "text/markdown;charset=utf-8" }),
+  );
 }
 
 /** Print-friendly styles shared by the PDF window and the Word export. */
@@ -73,9 +76,14 @@ export function exportDocx(note: ExportableNote, editorHtml: string) {
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office"
     xmlns:w="urn:schemas-microsoft-com:office:word"
     xmlns="http://www.w3.org/TR/REC-html40">
-    ${htmlDocument(note, editorHtml, true).replace(/^<!DOCTYPE html><html>/, "").replace(/<\/html>$/, "")}
+    ${htmlDocument(note, editorHtml, true)
+      .replace(/^<!DOCTYPE html><html>/, "")
+      .replace(/<\/html>$/, "")}
     </html>`;
-  download(`${safeFilename(note.title)}.doc`, new Blob(["﻿", html], { type: "application/msword" }));
+  download(
+    `${safeFilename(note.title)}.doc`,
+    new Blob(["﻿", html], { type: "application/msword" }),
+  );
 }
 
 export function buildShareUrl(token: string) {

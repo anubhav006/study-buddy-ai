@@ -117,14 +117,18 @@ function DocumentsPage() {
     <div className="space-y-8">
       <div>
         <h1 className="font-display text-4xl">Documents</h1>
-        <p className="mt-2 text-muted-foreground">Upload your study materials. We'll extract the text so you can chat, summarize, and quiz.</p>
+        <p className="mt-2 text-muted-foreground">
+          Upload your study materials. We'll extract the text so you can chat, summarize, and quiz.
+        </p>
       </div>
 
       <div
         {...getRootProps()}
         className={
           "rounded-xl border-2 border-dashed p-12 text-center transition-colors " +
-          (isDragActive ? "border-accent bg-accent/10" : "border-border bg-card hover:border-accent/60")
+          (isDragActive
+            ? "border-accent bg-accent/10"
+            : "border-border bg-card hover:border-accent/60")
         }
       >
         <input {...getInputProps()} />
@@ -150,11 +154,15 @@ function DocumentsPage() {
         ) : !docs.data?.length ? (
           <Card className="p-8 text-center text-sm text-muted-foreground">Nothing here yet.</Card>
         ) : (
-          <div className="space-y-2">
+          <div className="grid gap-2 xl:grid-cols-2 2xl:grid-cols-3">
             {docs.data.map((d) => (
               <Card key={d.id} className="flex items-center gap-4 p-4">
                 <FileText className="h-5 w-5 text-accent" />
-                <Link to="/documents/$docId" params={{ docId: d.id }} className="min-w-0 flex-1 hover:text-accent">
+                <Link
+                  to="/documents/$docId"
+                  params={{ docId: d.id }}
+                  className="min-w-0 flex-1 hover:text-accent"
+                >
                   <div className="truncate font-medium">{d.title}</div>
                   <div className="text-xs text-muted-foreground">
                     {d.file_type.toUpperCase()} · {((d.file_size ?? 0) / 1024).toFixed(0)} KB ·{" "}

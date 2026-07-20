@@ -179,7 +179,10 @@ export function NewNoteDialog({
           />
           <div className="flex gap-2">
             {folders.length > 0 ? (
-              <Select value={folder || "none"} onValueChange={(v) => setFolder(v === "none" ? "" : v)}>
+              <Select
+                value={folder || "none"}
+                onValueChange={(v) => setFolder(v === "none" ? "" : v)}
+              >
                 <SelectTrigger className="flex-1">
                   <SelectValue placeholder="Folder" />
                 </SelectTrigger>
