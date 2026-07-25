@@ -6,9 +6,11 @@ import { createAiProvider, DEFAULT_MODEL } from "@/lib/ai-gateway.server";
 import type { QuizQuestion, QuestionType, Difficulty } from "@/lib/quiz-types";
 
 function model() {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error("Missing GEMINI_API_KEY");
-  return createAiProvider(key)(DEFAULT_MODEL);
+  const key = process.env.OPENROUTER_API_KEY?.trim();
+  if (!key) {
+    throw new Error("Missing OPENROUTER_API_KEY. Add an OpenRouter API key to your .env file.");
+  }
+  return createAiProvider(key)(process.env.OPENROUTER_MODEL?.trim() || DEFAULT_MODEL);
 }
 
 // Loose Supabase shape — the middleware provides a fully-typed client at

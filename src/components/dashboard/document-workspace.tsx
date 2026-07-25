@@ -283,20 +283,20 @@ export function DocumentWorkspace() {
 
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative min-w-[200px] flex-1">
+        <div className="relative min-w-[180px] flex-1 basis-full sm:basis-auto">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search documents..."
             aria-label="Search documents"
-            className="h-9 w-full rounded-full border border-input bg-card pl-9 pr-3 text-sm shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-11 w-full rounded-full border border-input bg-card pl-9 pr-3 text-base shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring sm:h-9 sm:text-sm"
           />
         </div>
 
         {types.length > 1 && (
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="h-9 w-[120px]" aria-label="Filter by type">
+            <SelectTrigger className="h-11 min-w-[120px] flex-1 sm:h-9 sm:flex-none" aria-label="Filter by type">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -311,7 +311,7 @@ export function DocumentWorkspace() {
         )}
 
         <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-          <SelectTrigger className="h-9 w-[150px]" aria-label="Sort documents">
+          <SelectTrigger className="h-11 min-w-[150px] flex-1 sm:h-9 sm:flex-none" aria-label="Sort documents">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -322,12 +322,12 @@ export function DocumentWorkspace() {
           </SelectContent>
         </Select>
 
-        <div className="flex h-9 items-center rounded-md border border-input p-0.5">
+        <div className="flex h-11 items-center rounded-md border border-input p-0.5 sm:h-9">
           <button
             onClick={() => setView("grid")}
             aria-label="Grid view"
             className={cn(
-              "grid h-8 w-8 place-items-center rounded transition-colors",
+              "grid h-10 w-10 place-items-center rounded transition-colors sm:h-8 sm:w-8",
               view === "grid" ? "bg-secondary text-foreground" : "text-muted-foreground",
             )}
           >
@@ -337,7 +337,7 @@ export function DocumentWorkspace() {
             onClick={() => setView("list")}
             aria-label="List view"
             className={cn(
-              "grid h-8 w-8 place-items-center rounded transition-colors",
+              "grid h-10 w-10 place-items-center rounded transition-colors sm:h-8 sm:w-8",
               view === "list" ? "bg-secondary text-foreground" : "text-muted-foreground",
             )}
           >
@@ -511,7 +511,7 @@ function DocumentCard({
   return (
     <div
       className={cn(
-        "group relative flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm",
+        "group relative flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 xl:p-6",
         "transition-all duration-300 hover:-translate-y-1 hover:shadow-lg animate-in fade-in-50",
         selected && "ring-2 ring-accent",
       )}
@@ -563,7 +563,7 @@ function DocumentCard({
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8 text-muted-foreground hover:text-amber-500"
+            className="h-11 w-11 text-muted-foreground hover:text-amber-500 sm:h-8 sm:w-8"
             onClick={onToggleFav}
             aria-label={favorite ? "Remove favorite" : "Add favorite"}
           >
@@ -571,7 +571,12 @@ function DocumentCard({
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="More actions">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-11 w-11 sm:h-8 sm:w-8"
+                aria-label="More actions"
+              >
                 <MoreVertical className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -628,7 +633,7 @@ function DocumentCard({
       </div>
 
       {/* Statistics */}
-      <div className="mt-4 grid grid-cols-4 gap-2 text-center">
+      <div className="mt-4 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
         <MiniStat icon={Layers} label="Cards" value={doc.flashcards} />
         <MiniStat icon={Target} label="Quiz Qs" value={doc.quizQuestions} />
         <MiniStat icon={NotebookPen} label="Notes" value={doc.aiNotes} />

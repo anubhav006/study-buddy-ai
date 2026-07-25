@@ -100,7 +100,7 @@ export function ConversationPanel({
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search conversations..."
             aria-label="Search conversations"
-            className="h-9 w-full rounded-lg border border-input bg-card pl-8 pr-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-11 w-full rounded-lg border border-input bg-card pl-8 pr-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-9 sm:text-sm"
           />
         </div>
       </div>
@@ -182,11 +182,14 @@ function ConvItem({
   return (
     <div
       className={cn(
-        "group flex items-center gap-2 rounded-lg px-2 py-2 text-sm transition-colors",
+        "group flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 text-sm transition-colors",
         active ? "bg-secondary text-foreground" : "hover:bg-secondary/60",
       )}
     >
-      <button onClick={onOpen} className="flex min-w-0 flex-1 items-center gap-2 text-left">
+      <button
+        onClick={onOpen}
+        className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left"
+      >
         <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
         <span className="truncate">{doc.title}</span>
       </button>
@@ -195,7 +198,7 @@ function ConvItem({
           <Button
             variant="ghost"
             size="icon"
-            className="h-6 w-6 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100"
+            className="h-11 w-11 shrink-0 opacity-100 transition-opacity sm:h-8 sm:w-8 sm:opacity-0 sm:group-hover:opacity-100 sm:data-[state=open]:opacity-100"
             aria-label="Conversation actions"
           >
             <MoreVertical className="h-3.5 w-3.5" />

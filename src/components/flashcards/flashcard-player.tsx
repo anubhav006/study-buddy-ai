@@ -308,9 +308,9 @@ export function FlashcardPlayer({
   }
 
   return (
-    <div ref={rootRef} className="flex min-h-[520px] flex-col bg-background">
+    <div ref={rootRef} className="flex min-h-[480px] min-w-0 flex-col bg-background sm:min-h-[520px]">
       {/* Header: title + mode selector */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h1 className="truncate font-display text-2xl sm:text-3xl">
             {deck.data?.title ?? "Deck"}
@@ -318,7 +318,7 @@ export function FlashcardPlayer({
           <p className="text-xs text-muted-foreground">{activeMode?.hint}</p>
         </div>
         <Select value={mode} onValueChange={(v) => setMode(v as StudyMode)}>
-          <SelectTrigger className="w-[190px]">
+          <SelectTrigger className="w-full sm:w-[190px]">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -367,7 +367,7 @@ export function FlashcardPlayer({
           />
 
           {/* Control strip */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
+          <div className="touch-scroll -mx-3 mt-4 flex items-center justify-start gap-1.5 overflow-x-auto px-3 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
             <ControlButton label="Previous" onClick={session.prev} disabled={session.index === 0}>
               <ChevronLeft className="h-4 w-4" />
             </ControlButton>
@@ -511,7 +511,7 @@ function SessionComplete({
         You reviewed {reviewed} {reviewed === 1 ? "card" : "cards"}
         {reviewed > 0 && <> · {accuracy}% rated Good or Easy</>}.
       </p>
-      <div className="mt-6 flex gap-2">
+      <div className="mt-6 flex flex-wrap justify-center gap-2">
         <Button variant="outline" onClick={onAgain}>
           <RotateCcw className="mr-2 h-4 w-4" /> Study again
         </Button>

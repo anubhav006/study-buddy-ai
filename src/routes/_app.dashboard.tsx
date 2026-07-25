@@ -30,10 +30,12 @@ function Dashboard() {
   const greeting = profile.data?.display_name ?? user?.email?.split("@")[0] ?? "there";
 
   return (
-    <div className="space-y-8">
+    <div className="min-w-0 space-y-6 sm:space-y-8">
       <div>
-        <h1 className="font-display text-4xl">Welcome back, {greeting}</h1>
-        <p className="mt-2 text-muted-foreground">Continue learning where you left off.</p>
+        <h1 className="page-title break-words font-display">Welcome back, {greeting}</h1>
+        <p className="page-copy mt-2 text-muted-foreground">
+          Continue learning where you left off.
+        </p>
       </div>
 
       <KpiCards />

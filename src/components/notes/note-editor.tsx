@@ -195,20 +195,20 @@ export function NoteEditor({
   return (
     <div className="flex h-full min-h-0 flex-col">
       {/* Title row */}
-      <div className="mb-2 flex items-start gap-2">
+      <div className="mb-2 flex min-w-0 items-start gap-1.5 sm:gap-2">
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Untitled note"
           aria-label="Note title"
-          className="min-w-0 flex-1 bg-transparent font-display text-2xl font-semibold tracking-tight outline-none placeholder:text-muted-foreground/50"
+          className="min-w-0 flex-1 bg-transparent font-display text-xl font-semibold tracking-tight outline-none placeholder:text-muted-foreground/50 sm:text-2xl"
         />
         <SaveIndicator status={status} lastSavedAt={lastSavedAt} />
         {onOpenAi && (
           <Button
             variant="outline"
             size="icon"
-            className="mt-0.5 h-8 w-8 shrink-0 rounded-lg"
+            className="mt-0.5 h-11 w-11 shrink-0 rounded-lg sm:h-8 sm:w-8"
             onClick={onOpenAi}
             aria-label="Open AI assistant"
           >
@@ -219,7 +219,7 @@ export function NoteEditor({
           <Button
             variant="outline"
             size="icon"
-            className="mt-0.5 h-8 w-8 shrink-0 rounded-lg"
+            className="mt-0.5 h-11 w-11 shrink-0 rounded-lg sm:h-8 sm:w-8"
             onClick={onToggleFullscreen}
             aria-label={fullscreen ? "Exit full page" : "Full page"}
             title={fullscreen ? "Exit full page (Esc)" : "Full page"}
@@ -270,7 +270,7 @@ export function NoteEditor({
       )}
 
       {/* Editor surface */}
-      <div className="note-editor min-h-0 flex-1 overflow-y-auto rounded-[20px] border border-border bg-card px-5 py-4 shadow-sm sm:px-8 sm:py-6">
+      <div className="note-editor touch-scroll min-h-0 flex-1 overflow-y-auto rounded-[20px] border border-border bg-card px-4 py-4 shadow-sm sm:px-8 sm:py-6">
         <EditorContent editor={editor} className="h-full" />
       </div>
 
@@ -285,7 +285,7 @@ function SaveIndicator({ status, lastSavedAt }: { status: SaveStatus; lastSavedA
   return (
     <span
       className={cn(
-        "mt-1.5 inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium",
+        "mt-1.5 hidden shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium sm:inline-flex",
         status === "error"
           ? "bg-destructive/10 text-destructive"
           : "bg-muted text-muted-foreground",
@@ -335,7 +335,12 @@ function NoteMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" className="mt-0.5 h-8 w-8 shrink-0 rounded-lg">
+        <Button
+          variant="outline"
+          size="icon"
+          className="mt-0.5 h-11 w-11 shrink-0 rounded-lg sm:h-8 sm:w-8"
+          aria-label="Note actions"
+        >
           <MoreHorizontal className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
@@ -394,7 +399,7 @@ function EditorFooter({
   });
 
   return (
-    <div className="mt-2 flex items-center gap-3 px-1 text-[11px] text-muted-foreground">
+    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[11px] text-muted-foreground">
       <span>
         {counts.words} words · {counts.chars} characters
       </span>
@@ -403,7 +408,7 @@ function EditorFooter({
           <Link2 className="h-3 w-3" /> Shared
         </span>
       )}
-      <span className="ml-auto inline-flex items-center gap-1">
+      <span className="sm:ml-auto inline-flex items-center gap-1">
         <FileText className="h-3 w-3" />
         Edited {format(new Date(lastEdited), "MMM d, HH:mm")}
       </span>

@@ -6,10 +6,33 @@ import { supabase } from './client'
 // the browser never attaches the bearer token to serverFn RPCs.
 export const attachSupabaseAuth = createMiddleware({ type: 'function' }).client(
   async ({ next }) => {
-    const { data } = await supabase.auth.getSession()
+    const { data, error } = await supabase.auth.getSession()
+
+    if (error) {
+      const invalidSession =
+        /user not found|invalid refresh token|refresh token not found|session.*not found|jwt.*expired/i.test(
+          error.message,
+        )
+
+      if (invalidSession) {
+        await supabase.auth.signOut({ scope: 'local' })
+      }
+
+      throw new Error(
+        invalidSession
+          ? 'Your session has expired. Please sign in again.'
+          : 'Could not verify your session. Please try again.',
+      )
+    }
+
     const token = data.session?.access_token
+
+    if (!token) {
+      throw new Error('Your session has expired. Please sign in again.')
+    }
+
     return next({
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      headers: { Authorization: `Bearer ${token}` },
     })
   },
 )

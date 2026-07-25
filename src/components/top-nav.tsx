@@ -7,6 +7,7 @@ import {
   Keyboard,
   Layers,
   LogOut,
+  Menu,
   Moon,
   Network,
   NotebookPen,
@@ -52,13 +53,14 @@ function initialsOf(name: string) {
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform ?? "");
 const MOD_KEY = isMac ? "⌘" : "Ctrl";
 
-export function TopNav() {
+export function TopNav({ onOpenNavigation }: { onOpenNavigation: () => void }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const qc = useQueryClient();
   const { theme, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
   // Subtle shadow once the content scrolls beneath the sticky bar.
@@ -132,22 +134,34 @@ export function TopNav() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 h-[70px] border-b border-border bg-card/80 backdrop-blur-md transition-shadow duration-300",
+        "sticky top-0 z-40 h-16 border-b border-border bg-card/90 backdrop-blur-md transition-shadow duration-300 sm:h-[70px]",
         scrolled ? "shadow-md" : "shadow-none",
       )}
     >
-      <div className="flex h-full items-center gap-3 px-4 md:px-6">
+      <div className="flex h-full min-w-0 items-center gap-1.5 px-2 sm:gap-3 sm:px-4 md:px-6">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={onOpenNavigation}
+          aria-label="Open navigation"
+          className="shrink-0 lg:hidden"
+        >
+          <Menu className="h-5 w-5" />
+        </Button>
         {/* Brand — only on mobile, where the sidebar is hidden. */}
-        <Link to="/dashboard" className="group/brand flex items-center gap-2 md:hidden">
+        <Link
+          to="/dashboard"
+          className="group/brand flex min-w-0 shrink-0 items-center gap-2 lg:hidden"
+        >
           <BrandMark size="sm" />
-          <BrandWordmark className="text-lg" />
+          <BrandWordmark className="hidden text-lg min-[390px]:block" />
         </Link>
 
         {/* Left — search. Expands slightly on focus; Mod+K focuses it. */}
         <form
           onSubmit={(e) => e.preventDefault()}
           role="search"
-          className="relative hidden max-w-sm flex-1 items-center transition-all duration-300 focus-within:max-w-md sm:flex"
+          className="relative hidden min-w-0 max-w-sm flex-1 items-center transition-all duration-300 focus-within:max-w-md sm:flex"
         >
           <Search className="pointer-events-none absolute left-3 h-4 w-4 text-muted-foreground" />
           <Input
@@ -167,15 +181,25 @@ export function TopNav() {
 
         {/* Right — actions. */}
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Search"
+            className={cn(iconBtn, "sm:hidden")}
+          >
+            <Search className="h-5 w-5" />
+          </Button>
+
           {/* + Create */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 size="sm"
-                className="h-9 gap-1.5 rounded-full px-3 shadow-sm transition-transform hover:scale-[1.03] sm:px-4"
+                className="hidden h-9 gap-1.5 rounded-full px-4 shadow-sm transition-transform hover:scale-[1.03] md:inline-flex"
               >
                 <Plus className="h-4 w-4" />
-                <span className="hidden sm:inline">Create</span>
+                <span>Create</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
@@ -224,7 +248,7 @@ export function TopNav() {
             size="icon"
             onClick={toggle}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className={iconBtn}
+            className={cn(iconBtn, "hidden sm:inline-flex")}
           >
             {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
@@ -249,6 +273,39 @@ export function TopNav() {
                   {user?.email}
                 </span>
               </DropdownMenuLabel>
+              <DropdownMenuSeparator className="md:hidden" />
+              <DropdownMenuLabel className="text-xs font-normal text-muted-foreground md:hidden">
+                Create
+              </DropdownMenuLabel>
+              <DropdownMenuItem
+                className="md:hidden"
+                onSelect={() => navigate({ to: "/documents" })}
+              >
+                <FileUp className="mr-2 h-4 w-4 text-sky-500" /> Upload Document
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className="md:hidden"
+                disabled={createNote.isPending}
+                onSelect={(e) => {
+                  e.preventDefault();
+                  createNote.mutate();
+                }}
+              >
+                <NotebookPen className="mr-2 h-4 w-4 text-emerald-500" />
+                {createNote.isPending ? "Creating note..." : "New Note"}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className="md:hidden"
+                onSelect={() => navigate({ to: "/quizzes", search: { new: true } })}
+              >
+                <Wand2 className="mr-2 h-4 w-4 text-violet-500" /> Generate Quiz
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className="md:hidden"
+                onSelect={() => navigate({ to: "/flashcards", search: { new: true } })}
+              >
+                <Layers className="mr-2 h-4 w-4 text-amber-500" /> Create Flashcards
+              </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onSelect={() => navigate({ to: "/settings", search: { section: "profile" } })}
@@ -291,8 +348,38 @@ export function TopNav() {
         </div>
       </div>
 
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
       <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
     </header>
+  );
+}
+
+function SearchDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="top-20 translate-y-0 gap-3 sm:top-[50%] sm:translate-y-[-50%]">
+        <DialogHeader>
+          <DialogTitle className="font-display">Search StudyAI</DialogTitle>
+          <DialogDescription>Find documents, flashcards, quizzes, and notes.</DialogDescription>
+        </DialogHeader>
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            type="search"
+            aria-label="Search documents, flashcards, quizzes, and notes"
+            placeholder="Search your workspace..."
+            className="pl-9"
+            autoFocus
+          />
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 

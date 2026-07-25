@@ -77,14 +77,14 @@ function FlashcardsWorkspace() {
   return (
     <div className="-mt-2">
       {/* Mobile / tablet controls */}
-      <div className="mb-4 flex items-center justify-between gap-2 lg:hidden">
+      <div className="mb-4 flex items-center justify-between gap-2 2xl:hidden">
         <Sheet open={deckSheet} onOpenChange={setDeckSheet}>
           <SheetTrigger asChild>
             <Button variant="outline" size="sm">
               <PanelLeft className="mr-2 h-4 w-4" /> Decks
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-[300px] p-4">
+          <SheetContent side="left" className="w-[min(92vw,360px)] max-w-none p-4">
             <SheetTitle className="mb-3 font-display text-lg">Decks</SheetTitle>
             {sidebar}
           </SheetContent>
@@ -96,7 +96,10 @@ function FlashcardsWorkspace() {
               <BarChart3 className="mr-2 h-4 w-4" /> Stats
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[320px] p-4">
+          <SheetContent
+            side="right"
+            className="w-full max-w-none p-4 sm:w-[min(92vw,420px)] sm:max-w-none"
+          >
             <SheetTitle className="mb-3 font-display text-lg">Study Statistics</SheetTitle>
             <StudyStats session={session} />
           </SheetContent>
@@ -104,9 +107,9 @@ function FlashcardsWorkspace() {
       </div>
 
       {/* Workspace grid */}
-      <div className="grid gap-6 lg:grid-cols-[minmax(240px,260px)_minmax(0,1fr)_minmax(280px,300px)]">
-        <aside className="hidden lg:block">
-          <div className="sticky top-6 h-[calc(100vh-8rem)]">{sidebar}</div>
+      <div className="grid min-w-0 gap-6 2xl:grid-cols-[minmax(240px,260px)_minmax(0,1fr)_minmax(280px,300px)]">
+        <aside className="hidden 2xl:block">
+          <div className="sticky top-6 h-[calc(100dvh-8rem)]">{sidebar}</div>
         </aside>
 
         <section className="min-w-0">
@@ -117,8 +120,8 @@ function FlashcardsWorkspace() {
           )}
         </section>
 
-        <aside className="hidden lg:block">
-          <div className="sticky top-6 h-[calc(100vh-8rem)]">
+        <aside className="hidden 2xl:block">
+          <div className="sticky top-6 h-[calc(100dvh-8rem)]">
             <StudyStats session={session} />
           </div>
         </aside>
@@ -129,7 +132,7 @@ function FlashcardsWorkspace() {
 
 function SelectDeckPrompt({ onOpenDecks }: { onOpenDecks: () => void }) {
   return (
-    <div className="flex min-h-[400px] flex-col items-center justify-center rounded-[20px] border border-dashed border-border p-12 text-center">
+    <div className="flex min-h-[360px] flex-col items-center justify-center rounded-[20px] border border-dashed border-border p-6 text-center sm:p-10">
       <span className="grid h-16 w-16 place-items-center rounded-2xl bg-accent/10">
         <Layers className="h-8 w-8 text-accent" />
       </span>
@@ -137,7 +140,7 @@ function SelectDeckPrompt({ onOpenDecks }: { onOpenDecks: () => void }) {
       <p className="mt-1 max-w-xs text-sm text-muted-foreground">
         Choose a deck from the list to begin a spaced-repetition session.
       </p>
-      <Button variant="outline" className="mt-5 lg:hidden" onClick={onOpenDecks}>
+      <Button variant="outline" className="mt-5 2xl:hidden" onClick={onOpenDecks}>
         Browse decks
       </Button>
     </div>

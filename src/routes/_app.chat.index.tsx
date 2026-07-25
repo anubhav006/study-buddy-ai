@@ -62,10 +62,10 @@ function ChatHub() {
   const withoutChat = (docs.data ?? []).filter((d) => !byDoc[d.id]);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8">
+    <div className="mx-auto min-w-0 max-w-5xl space-y-6 sm:space-y-8">
       <div>
-        <h1 className="font-display text-4xl">AI Chat</h1>
-        <p className="mt-2 text-muted-foreground">
+        <h1 className="page-title font-display">AI Chat</h1>
+        <p className="page-copy mt-2 text-muted-foreground">
           Ask questions about any document — summaries, explanations, exam prep.
         </p>
       </div>
@@ -77,7 +77,7 @@ function ChatHub() {
           ))}
         </div>
       ) : (docs.data ?? []).length === 0 ? (
-        <Card className="flex flex-col items-center p-12 text-center">
+        <Card className="flex flex-col items-center px-5 py-10 text-center sm:p-12">
           <span className="grid h-16 w-16 place-items-center rounded-2xl bg-accent/10">
             <MessagesSquare className="h-8 w-8 text-accent" />
           </span>

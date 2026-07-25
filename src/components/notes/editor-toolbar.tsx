@@ -79,7 +79,7 @@ export function EditorToolbar({ editor }: { editor: Editor }) {
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="flex flex-wrap items-center gap-0.5 rounded-xl border border-border bg-card/80 p-1 shadow-sm backdrop-blur">
+      <div className="touch-scroll flex max-w-full flex-nowrap items-center gap-0.5 overflow-x-auto rounded-xl border border-border bg-card/90 p-1 shadow-sm backdrop-blur">
         <ToolToggle
           label="Undo"
           icon={Undo2}
@@ -203,7 +203,7 @@ export function EditorToolbar({ editor }: { editor: Editor }) {
 }
 
 function ToolbarDivider() {
-  return <Separator orientation="vertical" className="mx-0.5 !h-5" />;
+  return <Separator orientation="vertical" className="mx-0.5 !h-5 shrink-0" />;
 }
 
 function ToolToggle({
@@ -228,7 +228,7 @@ function ToolToggle({
           pressed={pressed}
           disabled={disabled}
           onPressedChange={onClick}
-          className="h-8 w-8 p-0 data-[state=on]:bg-accent/20 data-[state=on]:text-foreground"
+          className="h-11 w-11 shrink-0 p-0 data-[state=on]:bg-accent/20 data-[state=on]:text-foreground sm:h-8 sm:w-8"
         >
           <Icon className="h-4 w-4" />
         </Toggle>
@@ -274,7 +274,7 @@ function LinkControl({ editor, active }: { editor: Editor; active: boolean }) {
           size="sm"
           aria-label="Link"
           pressed={active}
-          className="h-8 w-8 p-0 data-[state=on]:bg-accent/20"
+          className="h-11 w-11 shrink-0 p-0 data-[state=on]:bg-accent/20 sm:h-8 sm:w-8"
         >
           <LinkIcon className="h-4 w-4" />
         </Toggle>
@@ -377,7 +377,7 @@ function TableControl({ editor, inTable }: { editor: Editor; inTable: boolean })
           size="sm"
           aria-label="Table"
           pressed={inTable}
-          className="h-8 w-8 p-0 data-[state=on]:bg-accent/20"
+          className="h-11 w-11 shrink-0 p-0 data-[state=on]:bg-accent/20 sm:h-8 sm:w-8"
         >
           <TableIcon className="h-4 w-4" />
         </Toggle>
@@ -439,7 +439,12 @@ function MathControl({ editor }: { editor: Editor }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Toggle size="sm" aria-label="Math equation" pressed={false} className="h-8 w-8 p-0">
+        <Toggle
+          size="sm"
+          aria-label="Math equation"
+          pressed={false}
+          className="h-11 w-11 shrink-0 p-0 sm:h-8 sm:w-8"
+        >
           <Sigma className="h-4 w-4" />
         </Toggle>
       </PopoverTrigger>

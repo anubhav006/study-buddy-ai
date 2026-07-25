@@ -176,7 +176,7 @@ export function QuickActions() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
           {ACTIONS.map((action) => (
             <ActionCard
               key={action.key}
@@ -208,7 +208,7 @@ function ActionCard({
   return (
     <div
       className={cn(
-        "group relative flex flex-col rounded-2xl border border-border bg-card p-5 shadow-sm",
+        "group relative flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5",
         "transition-all duration-[250ms] hover:-translate-y-1 hover:shadow-lg active:scale-[0.98]",
       )}
     >

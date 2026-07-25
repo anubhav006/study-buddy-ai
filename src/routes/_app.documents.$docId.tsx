@@ -95,7 +95,7 @@ function DocumentDetail() {
   if (!doc.data) return <p className="text-sm text-muted-foreground">Document not found.</p>;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8">
+    <div className="mx-auto min-w-0 max-w-5xl space-y-6 sm:space-y-8">
       <div>
         <Link
           to="/documents"
@@ -103,14 +103,14 @@ function DocumentDetail() {
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to library
         </Link>
-        <h1 className="font-display text-4xl">{doc.data.title}</h1>
+        <h1 className="page-title break-words font-display">{doc.data.title}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {doc.data.file_type.toUpperCase()} · {(doc.data.char_count ?? 0).toLocaleString()}{" "}
           characters
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">
         <Button asChild variant="default" className="justify-start">
           <Link to="/chat/$docId" params={{ docId }}>
             <MessagesSquare className="mr-2 h-4 w-4" /> Chat
@@ -160,13 +160,13 @@ function DocumentDetail() {
       <section>
         <h2 className="mb-3 font-display text-2xl">Summary</h2>
         {summary.data ? (
-          <Card className="p-6">
-            <div className="prose prose-sm max-w-none dark:prose-invert">
+          <Card className="min-w-0 p-4 sm:p-6">
+            <div className="prose prose-sm max-w-none break-words dark:prose-invert">
               <ReactMarkdown>{summary.data.content}</ReactMarkdown>
             </div>
           </Card>
         ) : (
-          <Card className="p-6 text-sm text-muted-foreground">
+          <Card className="p-4 text-sm text-muted-foreground sm:p-6">
             No summary yet. Click <span className="font-medium">Summarize</span> to generate one.
           </Card>
         )}

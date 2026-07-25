@@ -114,10 +114,10 @@ function DocumentsPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="min-w-0 space-y-6 sm:space-y-8">
       <div>
-        <h1 className="font-display text-4xl">Documents</h1>
-        <p className="mt-2 text-muted-foreground">
+        <h1 className="page-title font-display">Documents</h1>
+        <p className="page-copy mt-2 max-w-3xl text-muted-foreground">
           Upload your study materials. We'll extract the text so you can chat, summarize, and quiz.
         </p>
       </div>
@@ -125,7 +125,7 @@ function DocumentsPage() {
       <div
         {...getRootProps()}
         className={
-          "rounded-xl border-2 border-dashed p-12 text-center transition-colors " +
+          "rounded-xl border-2 border-dashed px-4 py-8 text-center transition-colors sm:p-12 " +
           (isDragActive
             ? "border-accent bg-accent/10"
             : "border-border bg-card hover:border-accent/60")
@@ -156,21 +156,27 @@ function DocumentsPage() {
         ) : (
           <div className="grid gap-2 xl:grid-cols-2 2xl:grid-cols-3">
             {docs.data.map((d) => (
-              <Card key={d.id} className="flex items-center gap-4 p-4">
-                <FileText className="h-5 w-5 text-accent" />
+              <Card key={d.id} className="flex min-w-0 items-center gap-3 p-3 sm:gap-4 sm:p-4">
+                <FileText className="h-5 w-5 shrink-0 text-accent" />
                 <Link
                   to="/documents/$docId"
                   params={{ docId: d.id }}
                   className="min-w-0 flex-1 hover:text-accent"
                 >
                   <div className="truncate font-medium">{d.title}</div>
-                  <div className="text-xs text-muted-foreground">
+                  <div className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                     {d.file_type.toUpperCase()} · {((d.file_size ?? 0) / 1024).toFixed(0)} KB ·{" "}
                     {(d.char_count ?? 0).toLocaleString()} chars · uploaded{" "}
                     {formatDistanceToNow(new Date(d.created_at), { addSuffix: true })}
                   </div>
                 </Link>
-                <Button variant="ghost" size="icon" onClick={() => deleteDoc(d.id, d.file_path)}>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="shrink-0"
+                  onClick={() => deleteDoc(d.id, d.file_path)}
+                  aria-label={`Delete ${d.title}`}
+                >
                   <Trash2 className="h-4 w-4" />
                 </Button>
               </Card>

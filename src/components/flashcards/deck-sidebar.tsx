@@ -184,7 +184,7 @@ export function DeckSidebar({
                 toggleFavorite.mutate(d);
               }
             }}
-            className="shrink-0 rounded p-0.5 text-muted-foreground hover:text-accent"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-accent sm:h-8 sm:w-8"
           >
             <Star className={cn("h-4 w-4", d.is_favorite && "fill-accent text-accent")} />
           </span>
@@ -225,12 +225,12 @@ export function DeckSidebar({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search decks…"
-            className="h-9 pl-8 text-sm"
+            className="h-11 pl-8 text-base sm:h-9 sm:text-sm"
           />
         </div>
         <div className="flex gap-2">
           <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-            <SelectTrigger className="h-8 flex-1 text-xs">
+            <SelectTrigger className="h-11 flex-1 text-xs sm:h-8">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -242,7 +242,7 @@ export function DeckSidebar({
           </Select>
           {subjects.length > 0 && (
             <Select value={subject} onValueChange={setSubject}>
-              <SelectTrigger className="h-8 flex-1 text-xs">
+              <SelectTrigger className="h-11 flex-1 text-xs sm:h-8">
                 <SelectValue placeholder="Subject" />
               </SelectTrigger>
               <SelectContent>

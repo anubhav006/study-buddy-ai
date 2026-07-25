@@ -35,6 +35,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { BrandMark, BrandWordmark } from "@/components/brand";
 import { supabase } from "@/integrations/supabase/client";
@@ -121,7 +122,13 @@ function initialsOf(name: string) {
   return name.slice(0, 2).toUpperCase();
 }
 
-export function AppSidebar() {
+export function AppSidebar({
+  mobileOpen,
+  onMobileOpenChange,
+}: {
+  mobileOpen: boolean;
+  onMobileOpenChange: (open: boolean) => void;
+}) {
   const { user } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -171,7 +178,7 @@ export function AppSidebar() {
       <aside
         aria-label="Sidebar navigation"
         className={cn(
-          "fixed inset-y-0 left-0 z-40 hidden h-screen flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-sm transition-[width] duration-300 ease-in-out md:flex",
+          "fixed inset-y-0 left-0 z-40 hidden h-dvh flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-sm transition-[width] duration-300 ease-in-out lg:flex",
           collapsed ? "w-20" : "w-[280px]",
         )}
       >
@@ -226,8 +233,7 @@ export function AppSidebar() {
           )}
           aria-label="Primary"
         >
-          {/* my-auto centers the menu vertically when it doesn't fill the space */}
-          <div className="my-auto">
+          <div>
             {SECTIONS.map((section, si) => (
               <div key={section.heading} className={cn(si > 0 && "mt-4")}>
                 {!collapsed ? (
@@ -329,6 +335,92 @@ export function AppSidebar() {
           </div>
         </div>
       </aside>
+
+      <Sheet open={mobileOpen} onOpenChange={onMobileOpenChange}>
+        <SheetContent
+          side="left"
+          className="flex w-[min(88vw,320px)] max-w-none flex-col gap-0 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground lg:hidden"
+        >
+          <SheetTitle className="sr-only">Application navigation</SheetTitle>
+
+          <div className="shrink-0 border-b border-sidebar-border/60 px-4 pr-14">
+            <Link
+              to="/dashboard"
+              onClick={() => onMobileOpenChange(false)}
+              className="group/brand flex min-w-0 items-center gap-2.5 py-4"
+              aria-label="DocTutor dashboard"
+            >
+              <BrandMark size="lg" />
+              <span className="min-w-0">
+                <BrandWordmark className="block truncate text-lg leading-tight" />
+                <span className="block truncate text-[11px] font-medium tracking-wide text-muted-foreground">
+                  AI Learning Platform
+                </span>
+              </span>
+            </Link>
+          </div>
+
+          <nav
+            className="sidebar-scroll touch-scroll min-h-0 flex-1 px-3 py-3"
+            aria-label="Primary"
+          >
+            {SECTIONS.map((section, si) => (
+              <div key={section.heading} className={cn(si > 0 && "mt-4")}>
+                <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground/70">
+                  {section.heading}
+                </p>
+                <ul className="flex flex-col gap-1">
+                  {section.items.map((item) => (
+                    <li key={`${section.heading}-${item.label}`}>
+                      <SidebarItem
+                        item={item}
+                        collapsed={false}
+                        counts={counts}
+                        activePath={activePath}
+                        onNavigate={() => onMobileOpenChange(false)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+
+          <div className="mobile-safe-bottom shrink-0 border-t border-sidebar-border/60 p-3">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  onMobileOpenChange(false);
+                  navigate({ to: "/settings", search: { section: "profile" } });
+                }}
+                className="flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-xl px-2 text-left outline-none transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <Avatar className="h-10 w-10 shrink-0 border border-sidebar-border">
+                  <AvatarFallback className="bg-primary text-xs font-semibold text-primary-foreground">
+                    {initials}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-semibold leading-tight">{name}</span>
+                  <span className="block truncate text-xs text-muted-foreground">
+                    {user?.email}
+                  </span>
+                </span>
+              </button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={signOut}
+                aria-label="Sign out"
+                className="shrink-0 text-muted-foreground hover:text-destructive"
+              >
+                <LogOut className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
     </TooltipProvider>
   );
 }
@@ -340,11 +432,13 @@ function SidebarItem({
   collapsed,
   counts,
   activePath,
+  onNavigate,
 }: {
   item: NavItem;
   collapsed: boolean;
   counts: Counts;
   activePath: string;
+  onNavigate?: () => void;
 }) {
   // Aliased items (Analytics, Recent Files point at existing routes) never
   // light up — only the canonical item for a path shows as active.
@@ -411,13 +505,17 @@ function SidebarItem({
       {...(item.search ? { search: item.search } : {})}
       className={itemClass}
       aria-current={active ? "page" : undefined}
+      onClick={onNavigate}
     >
       {inner}
     </Link>
   ) : (
     <button
       type="button"
-      onClick={() => toast.info(`${item.label} — coming soon`)}
+      onClick={() => {
+        toast.info(`${item.label} — coming soon`);
+        onNavigate?.();
+      }}
       className={itemClass}
     >
       {inner}

@@ -200,6 +200,31 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  button,
+  [role="button"],
+  a {
+    touch-action: manipulation;
+  }
 }
 
 /* Thin custom scrollbar for the sidebar nav — vertical only, no overlap. */
@@ -225,6 +250,25 @@ html {
 }
 
 @layer utilities {
+  .page-title {
+    font-size: 1.875rem;
+    line-height: 1.15;
+  }
+
+  .page-copy {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .touch-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
   /* Frosted glass surface that adapts to light/dark via theme tokens. */
   .glass {
     background: color-mix(in oklab, var(--card) 62%, transparent);
@@ -253,6 +297,18 @@ html {
   }
   .glow-ink {
     background: radial-gradient(closest-side, oklch(0.32 0.06 252 / 0.22), transparent 70%);
+  }
+}
+
+@media (min-width: 640px) {
+  .page-title {
+    font-size: 2.25rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .page-title {
+    font-size: 2.5rem;
   }
 }
 
@@ -343,6 +399,7 @@ html {
   min-height: 100%;
   line-height: 1.7;
   font-size: 0.95rem;
+  overflow-wrap: anywhere;
 }
 
 /* Placeholder (from @tiptap/extensions Placeholder). */
@@ -485,6 +542,12 @@ html {
   margin: 0.75em 0;
   overflow: hidden;
   border-radius: 10px;
+}
+
+.note-editor .tableWrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .note-editor .ProseMirror th,
 .note-editor .ProseMirror td {

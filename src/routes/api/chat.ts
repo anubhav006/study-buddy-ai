@@ -32,15 +32,20 @@ export const Route = createFileRoute("/api/chat")({
           .maybeSingle();
         if (error || !doc) return new Response("Document not found", { status: 404 });
 
-        const key = process.env.GEMINI_API_KEY;
-        if (!key) return new Response("Missing GEMINI_API_KEY", { status: 500 });
+        const key = process.env.OPENROUTER_API_KEY?.trim();
+        if (!key) {
+          return new Response(
+            "Missing OPENROUTER_API_KEY. Add an OpenRouter API key to your .env file.",
+            { status: 500 },
+          );
+        }
 
         const excerpt = (doc.extracted_text ?? "").slice(0, 60_000);
         const system = `You are DocTutor, a focused study tutor. Answer the student's questions strictly using the document below titled "${doc.title}". Cite passages briefly when useful. If the document does not contain an answer, say so honestly.\n\n=== DOCUMENT START ===\n${excerpt}\n=== DOCUMENT END ===`;
 
         const provider = createAiProvider(key);
         const result = streamText({
-          model: provider(DEFAULT_MODEL),
+          model: provider(process.env.OPENROUTER_MODEL?.trim() || DEFAULT_MODEL),
           system,
           messages: await convertToModelMessages(messages),
         });

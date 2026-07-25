@@ -185,7 +185,7 @@ function KpiCard({
   return (
     <div
       className={cn(
-        "group relative flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm",
+        "group relative flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 xl:p-6",
         "transition-all duration-300 hover:-translate-y-1 hover:shadow-lg",
       )}
     >
@@ -209,9 +209,9 @@ function KpiCard({
       </div>
 
       <div className="mt-5 text-sm font-medium text-muted-foreground">{title}</div>
-      <div className="mt-1 font-display text-[38px] leading-none tracking-tight">
+      <div className="mt-1 font-display text-3xl leading-none sm:text-[38px]">
         {Math.round(animated).toLocaleString()}
-        {valueSuffix && <span className="text-2xl text-muted-foreground">{valueSuffix}</span>}
+        {valueSuffix && <span className="text-xl text-muted-foreground sm:text-2xl">{valueSuffix}</span>}
       </div>
       <div className="mt-1 text-xs text-muted-foreground">{subtitle}</div>
 

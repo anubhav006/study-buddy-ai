@@ -55,25 +55,25 @@ export function DocViewer({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-1 border-b border-border px-3 py-2">
+      <div className="flex min-w-0 flex-wrap items-center gap-1 border-b border-border px-2 py-2 sm:px-3">
         <FileText className="h-4 w-4 shrink-0 text-accent" />
-        <span className="mr-auto truncate text-sm font-medium">{doc.title}</span>
+        <span className="mr-auto min-w-0 flex-1 truncate text-sm font-medium">{doc.title}</span>
         {isPdf && (
           <>
             <Button
               variant="ghost"
               size="icon"
-              className="h-7 w-7"
+              className="h-11 w-11 sm:h-8 sm:w-8"
               aria-label="Zoom out"
               onClick={() => setZoom((z) => Math.max(50, z - 25))}
             >
               <ZoomOut className="h-4 w-4" />
             </Button>
-            <span className="w-9 text-center text-xs text-muted-foreground">{zoom}%</span>
+            <span className="w-10 text-center text-xs text-muted-foreground">{zoom}%</span>
             <Button
               variant="ghost"
               size="icon"
-              className="h-7 w-7"
+              className="h-11 w-11 sm:h-8 sm:w-8"
               aria-label="Zoom in"
               onClick={() => setZoom((z) => Math.min(250, z + 25))}
             >
@@ -82,14 +82,20 @@ export function DocViewer({
             <Button
               variant="ghost"
               size="icon"
-              className="h-7 w-7"
+              className="h-11 w-11 sm:h-8 sm:w-8"
               aria-label="Reload document"
               onClick={() => setReloadKey((k) => k + 1)}
             >
               <RotateCw className="h-4 w-4" />
             </Button>
             {signed.data && (
-              <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Open in new tab" asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-11 w-11 sm:h-8 sm:w-8"
+                aria-label="Open in new tab"
+                asChild
+              >
                 <a href={signed.data} target="_blank" rel="noreferrer">
                   <ExternalLink className="h-4 w-4" />
                 </a>

@@ -124,19 +124,24 @@ function NotesWorkspace() {
       <NoteStatsStrip notes={notes.data} loading={notes.isLoading} />
 
       {/* Mobile / tablet controls */}
-      <div className="mb-4 flex items-center justify-between gap-2 xl:hidden">
+      <div className="mb-3 flex items-center justify-between gap-2 xl:hidden">
         <Sheet open={listSheet} onOpenChange={setListSheet}>
           <Button variant="outline" size="sm" onClick={() => setListSheet(true)}>
             <PanelLeft className="mr-2 h-4 w-4" /> Notes
           </Button>
-          <SheetContent side="left" className="w-[320px] p-4">
+          <SheetContent side="left" className="w-[min(92vw,360px)] max-w-none p-4">
             <SheetTitle className="mb-3 font-display text-lg">Notes</SheetTitle>
-            <div className="h-[calc(100vh-6rem)]">{listPanel}</div>
+            <div className="h-[calc(100dvh-6rem)]">{listPanel}</div>
           </SheetContent>
         </Sheet>
 
         {selected && (
-          <Button variant="outline" size="sm" onClick={() => setAiSheet(true)}>
+          <Button
+            variant="default"
+            size="sm"
+            onClick={() => setAiSheet(true)}
+            className="fixed bottom-4 right-4 z-30 rounded-full shadow-xl sm:static sm:rounded-md sm:shadow-sm"
+          >
             <Sparkles className="mr-2 h-4 w-4" /> AI Assistant
           </Button>
         )}
@@ -145,9 +150,12 @@ function NotesWorkspace() {
       {/* AI sheet — used by mobile and by focus mode at any viewport. */}
       {selected && (
         <Sheet open={aiSheet} onOpenChange={setAiSheet}>
-          <SheetContent side="right" className="z-[60] w-[340px] p-4">
+          <SheetContent
+            side="right"
+            className="z-[60] w-full max-w-none p-4 sm:w-[min(92vw,400px)] sm:max-w-none"
+          >
             <SheetTitle className="mb-3 font-display text-lg">AI Assistant</SheetTitle>
-            <div className="h-[calc(100vh-6rem)]">{aiPanel}</div>
+            <div className="h-[calc(100dvh-6rem)]">{aiPanel}</div>
           </SheetContent>
         </Sheet>
       )}
@@ -167,7 +175,7 @@ function NotesWorkspace() {
             "min-w-0",
             focus
               ? "paper-grain fixed inset-0 z-50 overflow-hidden bg-background px-4 py-4 sm:px-8 sm:py-6"
-              : "min-h-[60vh] xl:h-[calc(100vh-14rem)]",
+              : "h-[calc(100dvh-13rem)] min-h-[520px] xl:h-[calc(100dvh-14rem)]",
           )}
         >
           <div className={cn("h-full", focus && "mx-auto flex h-full max-w-4xl flex-col")}>
@@ -201,7 +209,7 @@ function NotesWorkspace() {
 
 function SelectNotePrompt({ onOpenList }: { onOpenList: () => void }) {
   return (
-    <div className="flex h-full min-h-[400px] flex-col items-center justify-center rounded-[20px] border border-dashed border-border p-12 text-center">
+    <div className="flex h-full min-h-[360px] flex-col items-center justify-center rounded-[20px] border border-dashed border-border p-6 text-center sm:p-10">
       <span className="grid h-16 w-16 place-items-center rounded-2xl bg-accent/10">
         <NotebookPen className="h-8 w-8 text-accent" />
       </span>

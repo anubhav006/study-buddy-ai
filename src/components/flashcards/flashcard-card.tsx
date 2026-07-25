@@ -49,7 +49,7 @@ export function FlashcardCard({ front, back, flipped, onFlip, onSwipe }: Props) 
         }}
         className={cn(
           "group relative w-full cursor-pointer select-none",
-          "min-h-[300px] sm:min-h-[360px]",
+          "min-h-[280px] sm:min-h-[360px]",
           "transition-transform duration-500 [transform-style:preserve-3d]",
           "motion-reduce:duration-0",
           flipped && "[transform:rotateY(180deg)]",
@@ -80,7 +80,7 @@ function Face({
   return (
     <div
       className={cn(
-        "absolute inset-0 flex flex-col rounded-[20px] border border-border bg-card p-8 shadow-lg",
+        "absolute inset-0 flex flex-col rounded-[20px] border border-border bg-card p-5 shadow-lg sm:p-8",
         "[backface-visibility:hidden]",
         tone === "back" && "ring-1 ring-accent/30",
         className,
@@ -92,7 +92,7 @@ function Face({
         </span>
         <span className="hidden sm:inline">Space to flip</span>
       </div>
-      <div className="flex flex-1 items-center justify-center overflow-y-auto py-6">
+      <div className="touch-scroll flex flex-1 items-center justify-center overflow-y-auto py-4 sm:py-6">
         <div className="w-full text-center text-lg leading-relaxed [&_.katex]:text-[1.05em] [&>*]:mx-auto [&_pre]:text-left [&_table]:mx-auto [&_ul]:text-left [&_ol]:text-left">
           <ScaledContent>{children}</ScaledContent>
         </div>
