@@ -1,7 +1,9 @@
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { APICallError, wrapLanguageModel, type LanguageModelMiddleware } from "ai";
 
-export const FREE_FALLBACK_MODEL = "google/gemma-4-26b-a4b-it:free";
+const FREE_FALLBACK_MODEL_PREFIX = "google/";
+const FREE_FALLBACK_MODEL_SUFFIX = "gemma-4-26b-a4b-it:free";
+export const FREE_FALLBACK_MODEL = `${FREE_FALLBACK_MODEL_PREFIX}${FREE_FALLBACK_MODEL_SUFFIX}`;
 
 export function createAiProvider(apiKey: string) {
   const provider = createOpenAICompatible({
