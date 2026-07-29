@@ -5,11 +5,11 @@ import { z } from "zod";
 import { createAiProvider, DEFAULT_MODEL } from "@/lib/ai-gateway.server";
 
 function model() {
-  const key = process.env.OPENROUTER_API_KEY?.trim();
+  const key = process.env.OPENAI_API_KEY?.trim();
   if (!key) {
-    throw new Error("Missing OPENROUTER_API_KEY. Add an OpenRouter API key to your .env file.");
+    throw new Error("Missing OPENAI_API_KEY. Add an OpenAI API key to your .env file.");
   }
-  return createAiProvider(key)(process.env.OPENROUTER_MODEL?.trim() || DEFAULT_MODEL);
+  return createAiProvider(key)(process.env.OPENAI_MODEL?.trim() || DEFAULT_MODEL);
 }
 
 type SupabaseLike = {

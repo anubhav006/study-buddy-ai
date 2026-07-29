@@ -32,10 +32,10 @@ export const Route = createFileRoute("/api/chat")({
           .maybeSingle();
         if (error || !doc) return new Response("Document not found", { status: 404 });
 
-        const key = process.env.OPENROUTER_API_KEY?.trim();
+        const key = process.env.OPENAI_API_KEY?.trim();
         if (!key) {
           return new Response(
-            "Missing OPENROUTER_API_KEY. Add an OpenRouter API key to your .env file.",
+            "Missing OPENAI_API_KEY. Add an OpenAI API key to your .env file.",
             { status: 500 },
           );
         }
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/api/chat")({
 
         const provider = createAiProvider(key);
         const result = streamText({
-          model: provider(process.env.OPENROUTER_MODEL?.trim() || DEFAULT_MODEL),
+          model: provider(process.env.OPENAI_MODEL?.trim() || DEFAULT_MODEL),
           system,
           messages: await convertToModelMessages(messages),
         });
