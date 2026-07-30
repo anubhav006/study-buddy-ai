@@ -1,0 +1,12 @@
+import 'dotenv/config';
+import { createOpenAI } from '@ai-sdk/openai';
+const key = process.env.OPENAI_API_KEY;
+const modelId = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+const provider = createOpenAI({ apiKey: key });
+const model = provider(modelId);
+console.log('model type', typeof model);
+console.log('model keys', Object.keys(model));
+console.log('model provider', model.provider);
+console.log('model modelId', model.modelId);
+console.log('model specificationVersion', model.specificationVersion);
+console.log('model toString', model.toString ? model.toString() : 'no toString');
