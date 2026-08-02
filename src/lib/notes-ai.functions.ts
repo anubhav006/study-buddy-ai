@@ -2,14 +2,14 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { generateText, generateObject } from "ai";
 import { z } from "zod";
-import { createAiProvider, DEFAULT_MODEL } from "@/lib/ai-gateway.server";
+import { createAiProvider, resolveApiKey, resolveModelId } from "@/lib/ai-gateway.server";
 
 function model() {
-  const key = process.env.OPENAI_API_KEY?.trim();
+  const key = resolveApiKey();
   if (!key) {
-    throw new Error("Missing OPENAI_API_KEY. Add an OpenAI API key to your .env file.");
+    throw new Error("Missing AI API key. Add OPENROUTER_API_KEY, OPENAI_API_KEY, or GEMINI_API_KEY to your .env file.");
   }
-  return createAiProvider(key)(process.env.OPENAI_MODEL?.trim() || DEFAULT_MODEL);
+  return createAiProvider(key)(resolveModelId());
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

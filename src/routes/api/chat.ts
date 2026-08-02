@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
-import { createAiProvider, DEFAULT_MODEL } from "@/lib/ai-gateway.server";
+import { createAiProvider, resolveApiKey, resolveModelId } from "@/lib/ai-gateway.server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -32,10 +32,10 @@ export const Route = createFileRoute("/api/chat")({
           .maybeSingle();
         if (error || !doc) return new Response("Document not found", { status: 404 });
 
-        const key = process.env.OPENAI_API_KEY?.trim();
+        const key = resolveApiKey();
         if (!key) {
           return new Response(
-            "Missing OPENAI_API_KEY. Add an OpenAI API key to your .env file.",
+            "Missing AI API key. Add OPENROUTER_API_KEY, OPENAI_API_KEY, or GEMINI_API_KEY to your .env file.",
             { status: 500 },
           );
         }
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/api/chat")({
 
         const provider = createAiProvider(key);
         const result = streamText({
-          model: provider(process.env.OPENAI_MODEL?.trim() || DEFAULT_MODEL),
+          model: provider(resolveModelId()),
           system,
           messages: await convertToModelMessages(messages),
         });

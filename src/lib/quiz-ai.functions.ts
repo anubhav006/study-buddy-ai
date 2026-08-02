@@ -2,15 +2,15 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { generateObject, generateText } from "ai";
 import { z } from "zod";
-import { createAiProvider, DEFAULT_MODEL } from "@/lib/ai-gateway.server";
+import { createAiProvider, resolveApiKey, resolveModelId } from "@/lib/ai-gateway.server";
 import type { QuizQuestion, QuestionType, Difficulty } from "@/lib/quiz-types";
 
 function model() {
-  const key = process.env.OPENAI_API_KEY?.trim();
+  const key = resolveApiKey();
   if (!key) {
-    throw new Error("Missing OPENAI_API_KEY. Add an OpenAI API key to your .env file.");
+    throw new Error("Missing AI API key. Add OPENROUTER_API_KEY, OPENAI_API_KEY, or GEMINI_API_KEY to your .env file.");
   }
-  return createAiProvider(key)(process.env.OPENAI_MODEL?.trim() || DEFAULT_MODEL);
+  return createAiProvider(key)(resolveModelId());
 }
 
 // Loose Supabase shape — the middleware provides a fully-typed client at
@@ -91,33 +91,70 @@ async function gatherSource(
   return { title, subject, text };
 }
 
-// A single generated question. Kept flat (optional fields) so Gemini reliably
-// produces structured output; normalized into QuizQuestion afterwards.
-const GenQuestion = z.object({
-  type: z.enum([
-    "mcq",
-    "true_false",
-    "fill_blank",
-    "short_answer",
-    "long_answer",
-    "match",
-    "case_study",
-    "numerical",
-    "coding",
-  ]),
+// Each question type declares only the fields it actually needs. Using a
+// discriminated union keeps the provider schema precise and avoids loose
+// optional-object validation that can trigger strict JSON-schema errors.
+const baseQuestion = {
   question: z.string(),
   topic: z.string(),
   difficulty: z.enum(["easy", "medium", "hard"]),
-  options: z.array(z.string()).optional(),
-  correctIndex: z.number().int().optional(),
-  answer: z.string().optional(),
-  pairs: z.array(z.object({ left: z.string(), right: z.string() })).optional(),
-  code: z.string().optional(),
-  language: z.string().optional(),
-  caseContext: z.string().optional(),
   explanation: z.string().optional(),
   reference: z.string().optional(),
-});
+};
+
+const GenQuestion = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("mcq"),
+    ...baseQuestion,
+    options: z.array(z.string()).length(4),
+    correctIndex: z.number().int().min(0).max(3),
+    answer: z.string().optional(),
+  }),
+  z.object({
+    type: z.literal("true_false"),
+    ...baseQuestion,
+    correctIndex: z.number().int().min(0).max(1).optional(),
+    answer: z.string().optional(),
+  }),
+  z.object({
+    type: z.literal("fill_blank"),
+    ...baseQuestion,
+    answer: z.string(),
+  }),
+  z.object({
+    type: z.literal("short_answer"),
+    ...baseQuestion,
+    answer: z.string(),
+  }),
+  z.object({
+    type: z.literal("long_answer"),
+    ...baseQuestion,
+    answer: z.string(),
+  }),
+  z.object({
+    type: z.literal("match"),
+    ...baseQuestion,
+    pairs: z.array(z.object({ left: z.string(), right: z.string() })).min(1),
+  }),
+  z.object({
+    type: z.literal("case_study"),
+    ...baseQuestion,
+    caseContext: z.string(),
+    answer: z.string(),
+  }),
+  z.object({
+    type: z.literal("numerical"),
+    ...baseQuestion,
+    answer: z.string(),
+  }),
+  z.object({
+    type: z.literal("coding"),
+    ...baseQuestion,
+    answer: z.string(),
+    code: z.string().optional(),
+    language: z.string().optional(),
+  }),
+]);
 
 const QuizGenSchema = z.object({ questions: z.array(GenQuestion).min(1).max(40) });
 
@@ -131,6 +168,12 @@ function rid(i: number): string {
 // Turns a loose generated question into a validated QuizQuestion.
 function normalize(q: z.infer<typeof GenQuestion>, i: number): QuizQuestion {
   const difficulty = q.difficulty as Difficulty;
+  const richQuestion = q as z.infer<typeof GenQuestion> & {
+    code?: string;
+    language?: string;
+    caseContext?: string;
+  };
+
   const base: QuizQuestion = {
     id: rid(i),
     type: q.type as QuestionType,
@@ -140,9 +183,9 @@ function normalize(q: z.infer<typeof GenQuestion>, i: number): QuizQuestion {
     points: POINTS[difficulty] ?? 10,
     explanation: q.explanation,
     reference: q.reference,
-    code: q.code,
-    language: q.language,
-    caseContext: q.caseContext,
+    code: richQuestion.code,
+    language: richQuestion.language,
+    caseContext: richQuestion.caseContext,
   };
   if (q.type === "mcq") {
     const options = q.options?.length ? q.options : ["", "", "", ""];

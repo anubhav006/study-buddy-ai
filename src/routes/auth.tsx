@@ -175,6 +175,11 @@ function AuthPage() {
         toast.error(`${label} sign-in isn't set up yet`, {
           description: `Enable the ${label} provider in the Supabase dashboard to use this.`,
         });
+      } else if (/invalid authentication credentials|oauth 2 access token|invalid.*credentials/i.test(error.message)) {
+        toast.error(`${label} sign-in credentials are invalid`, {
+          description:
+            "Check the Google OAuth Client ID/Secret in Supabase and verify the redirect URI matches the Google Cloud OAuth client.",
+        });
       } else {
         toast.error(error.message || `${label} sign-in failed`);
       }
