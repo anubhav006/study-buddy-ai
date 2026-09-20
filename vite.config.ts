@@ -7,7 +7,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   server: {
-    allowedHosts: ["pac-pas-stylish-associated.trycloudflare.com"],
+    allowedHosts: [".trycloudflare.com"],
   },
   plugins: [
     tsconfigPaths(),
