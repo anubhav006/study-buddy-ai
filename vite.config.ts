@@ -6,6 +6,9 @@ import tsconfigPaths from "vite-tsconfig-paths";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  server: {
+    allowedHosts: ["pac-pas-stylish-associated.trycloudflare.com"],
+  },
   plugins: [
     tsconfigPaths(),
     tailwindcss(),
