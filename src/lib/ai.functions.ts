@@ -33,7 +33,7 @@ async function loadDocText(supabase: SupabaseLike, documentId: string) {
 
 export const generateSummary = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ documentId: z.string().uuid(), style: z.enum(["concise", "detailed", "bullets"]).default("concise") }).parse(d))
+  .validator((d: unknown) => z.object({ documentId: z.string().uuid(), style: z.enum(["concise", "detailed", "bullets"]).default("concise") }).parse(d))
   .handler(async ({ data, context }) => {
     const supabase = context.supabase;
     const doc = await loadDocText(supabase as never, data.documentId);
@@ -61,7 +61,7 @@ const FlashcardsSchema = z.object({
 
 export const generateFlashcards = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ documentId: z.string().uuid(), count: z.number().int().min(5).max(30).default(12) }).parse(d))
+  .validator((d: unknown) => z.object({ documentId: z.string().uuid(), count: z.number().int().min(5).max(30).default(12) }).parse(d))
   .handler(async ({ data, context }) => {
     const supabase = context.supabase;
     const doc = await loadDocText(supabase as never, data.documentId);
@@ -98,7 +98,7 @@ const QuizSchema = z.object({
 
 export const generateQuiz = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ documentId: z.string().uuid(), count: z.number().int().min(3).max(15).default(8) }).parse(d))
+  .validator((d: unknown) => z.object({ documentId: z.string().uuid(), count: z.number().int().min(3).max(15).default(8) }).parse(d))
   .handler(async ({ data, context }) => {
     const supabase = context.supabase;
     const doc = await loadDocText(supabase as never, data.documentId);

@@ -205,7 +205,7 @@ function normalize(q: z.infer<typeof GenQuestion>, i: number): QuizQuestion {
 
 export const generateQuizAdvanced = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         documentIds: z.array(z.string().uuid()).optional(),
@@ -318,7 +318,7 @@ const GradeSchema = z.object({
 
 export const gradeOpenAnswers = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         items: z
@@ -374,7 +374,7 @@ async function loadQuestion(supabase: Db, quizId: string, questionId: string) {
 
 export const explainAnswer = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         quizId: z.string().uuid(),
@@ -402,7 +402,7 @@ export const explainAnswer = createServerFn({ method: "POST" })
 
 export const askAiAboutQuestion = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         quizId: z.string().uuid(),
@@ -425,7 +425,7 @@ export const askAiAboutQuestion = createServerFn({ method: "POST" })
 
 export const flashcardsFromQuestions = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         quizId: z.string().uuid(),
@@ -480,7 +480,7 @@ export const flashcardsFromQuestions = createServerFn({ method: "POST" })
 
 export const notesFromWeakTopics = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         quizId: z.string().uuid(),

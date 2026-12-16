@@ -62,7 +62,7 @@ const cardInput = (d: unknown) => z.object({ cardId: z.string().uuid() }).parse(
 // Explain / simplify / give-example — one endpoint, three modes.
 export const explainCard = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         cardId: z.string().uuid(),
@@ -88,7 +88,7 @@ export const explainCard = createServerFn({ method: "POST" })
 // A memory aid for the card's fact.
 export const generateMnemonic = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(cardInput)
+  .validator(cardInput)
   .handler(async ({ data, context }) => {
     const card = await loadCard(context.supabase as never, data.cardId);
     const { text } = await generateText({
@@ -103,7 +103,7 @@ const TranslateSchema = z.object({ front: z.string(), back: z.string() });
 // Translate both sides of the card into the requested language.
 export const translateCard = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z.object({ cardId: z.string().uuid(), language: z.string().min(2).max(40) }).parse(d),
   )
   .handler(async ({ data, context }) => {
@@ -126,7 +126,7 @@ const RelatedSchema = z.object({
 // Generate new, related flashcards and add them to the same deck.
 export const generateRelatedCards = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({ cardId: z.string().uuid(), count: z.number().int().min(1).max(8).default(4) })
       .parse(d),

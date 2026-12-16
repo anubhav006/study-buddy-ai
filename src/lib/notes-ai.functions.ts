@@ -70,7 +70,7 @@ const MD_STYLE =
 
 export const generateNoteContentFromDocument = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z.object({ documentId: z.string().uuid(), focus: z.string().max(500).optional() }).parse(d),
   )
   .handler(async ({ data, context }) => {
@@ -118,7 +118,7 @@ const ACTION_PROMPTS: Record<(typeof NOTE_ACTIONS)[number], string> = {
 
 export const noteAiAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         noteId: z.string().uuid(),
@@ -166,7 +166,7 @@ export const noteAiAction = createServerFn({ method: "POST" })
 
 export const askAboutNote = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         noteId: z.string().uuid(),
@@ -200,7 +200,7 @@ const FlashcardsSchema = z.object({
 
 export const generateFlashcardsFromNote = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z.object({ noteId: z.string().uuid(), count: z.number().int().min(5).max(30).default(12) }).parse(d),
   )
   .handler(async ({ data, context }) => {
@@ -251,7 +251,7 @@ const QuizSchema = z.object({
 
 export const generateQuizFromNote = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z.object({ noteId: z.string().uuid(), count: z.number().int().min(3).max(15).default(8) }).parse(d),
   )
   .handler(async ({ data, context }) => {
@@ -282,7 +282,7 @@ export const generateQuizFromNote = createServerFn({ method: "POST" })
 
 export const generateMindMap = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ noteId: z.string().uuid() }).parse(d))
+  .validator((d: unknown) => z.object({ noteId: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const supabase = context.supabase as AnySupabase;
     const note = await loadNote(supabase, data.noteId);
@@ -301,7 +301,7 @@ export const generateMindMap = createServerFn({ method: "POST" })
 
 export const generateRevisionNotes = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ noteId: z.string().uuid() }).parse(d))
+  .validator((d: unknown) => z.object({ noteId: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const supabase = context.supabase as AnySupabase;
     const note = await loadNote(supabase, data.noteId);
@@ -316,7 +316,7 @@ export const generateRevisionNotes = createServerFn({ method: "POST" })
 
 export const extractTopics = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ noteId: z.string().uuid() }).parse(d))
+  .validator((d: unknown) => z.object({ noteId: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const supabase = context.supabase as AnySupabase;
     const note = await loadNote(supabase, data.noteId);
@@ -332,7 +332,7 @@ export const extractTopics = createServerFn({ method: "POST" })
 
 export const extractFormulas = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ noteId: z.string().uuid() }).parse(d))
+  .validator((d: unknown) => z.object({ noteId: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const supabase = context.supabase as AnySupabase;
     const note = await loadNote(supabase, data.noteId);
