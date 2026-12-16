@@ -473,7 +473,7 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/60 pt-7 sm:flex-row">
           <p className="text-xs text-muted-foreground">© 2026 DocTutor. All rights reserved.</p>
           <p className="text-xs text-muted-foreground">
-            Made for students who want to learn faster.
+            Made by Anubhav 😎
           </p>
         </div>
       </div>
